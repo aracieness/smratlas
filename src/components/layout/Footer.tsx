@@ -5,7 +5,7 @@ import { Logo } from "./Logo";
 const COLUMNS = [
   { title: "Explore", links: [["/projects", "Projects"], ["/map", "Interactive map"], ["/designs", "Reactor designs"], ["/reactor-types", "Reactor types"], ["/companies", "Companies"], ["/history", "History"]] },
   { title: "Context", links: [["/countries", "Countries"], ["/policy", "Policy & regulation"], ["/licensing", "Licensing tracker"], ["/agreements", "Agreements & programmes"], ["/updates", "Updates"], ["/news", "News"]] },
-  { title: "Open data", links: [["/downloads", "CSV & JSON downloads"], ["/sources", "Sources & documents"], ["/downloads#license", "License & attribution"], ["/downloads#cite", "Cite this data"], ["/rss.xml", "RSS feed"]] },
+  { title: "About", links: [["/sources", "Sources & documents"], ["/contact", "Contact"], ["/rss.xml", "RSS feed"]] },
 ] as const;
 
 export function Footer() {
@@ -22,9 +22,11 @@ export function Footer() {
             official publications.
           </p>
           <p className="text-xs text-muted">
-            Data licensed <span className="font-medium text-foreground">CC BY 4.0</span> · Last updated {DATASET_LAST_UPDATED}
+            Last updated {DATASET_LAST_UPDATED}
             <br />
-            Includes data from <a href="https://smrmap.com/" target="_blank" rel="noopener" className="link">SMRMap</a> (CC BY 4.0). Quoted text and linked documents belong to their publishers.
+            <a href="mailto:info@smratlas.com" className="link">info@smratlas.com</a>
+            <br />
+            Quoted text and linked documents belong to their publishers.
           </p>
         </div>
         {COLUMNS.map((col) => (

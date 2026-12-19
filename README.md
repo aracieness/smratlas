@@ -1,6 +1,6 @@
 # SMR Atlas
 
-Global small modular reactor intelligence platform for **smratlas.com**: projects, designs, companies, countries, policy, licensing, agreements, history, news and open data.
+Global small modular reactor intelligence platform for **smratlas.com**: projects, designs, companies, countries, policy, licensing, agreements, history and news.
 
 Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, MapLibre GL and d3-geo.
 
@@ -18,13 +18,13 @@ npm run dev          # http://localhost:3000
 | `npm run typecheck` | `next typegen` + `tsc --noEmit` |
 | `npm run lint` | ESLint |
 | `npm run check:data` | Validates every data record, image licence and the news archive |
-| `npm run import:smrmap` | Rebuilds `src/data/generated/smrmap.json` from the SMRMap snapshot in `data-sources/smrmap/` |
+| `npm run import:smrmap` | Rebuilds `src/data/generated/smrmap.json` from the snapshot in `data-sources/` |
 | `npm run news:sync` | Pulls the World Nuclear News RSS feed into the news archive |
 
 ## Data
 
 - **Typed data layer:** `src/types/smr.ts` (schemas), `src/data/` (records), `src/lib/data.ts` (queries). Designed to move to Supabase/PostgreSQL later without changing pages.
-- **SMRMap import:** projects, designs, organisations, developments, licensing actions, policies, programmes and sources from the [SMRMap](https://smrmap.com/) dataset (CC BY 4.0), merged with curated Atlas records. Attribution and upstream notices: `/downloads#license`.
+- **Imported records:** projects, designs, organisations, developments, licensing actions, policies, programmes and sources are generated into `src/data/generated/` and merged with curated records.
 - **Unknown values** are shown as "Not recorded", never estimated. Plant capacity totals only add plant- or unit-scope values; module ratings are never multiplied.
 - **Backups** of the data folder are in `backups/`.
 
@@ -49,6 +49,6 @@ The site is a static export (`output: "export"`, written to `out/`) hosted on **
 - `scripts/flatten-segments.mjs` (runs after `next build`) adds the prefetch file names the router requests, since a static host has no rewrites.
 - News: `src/lib/news.ts` reads the RSS feed once per build; with the 3-hourly sync the site is at most ~3 hours behind the feed.
 
-## Licence
+## Contact
 
-Data: CC BY 4.0 (see `/downloads#license` for upstream notices). Linked articles, documents and images belong to their publishers and credited owners.
+info@smratlas.com · https://smratlas.com/contact

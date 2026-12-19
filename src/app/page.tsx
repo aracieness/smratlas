@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { ArrowRight, Download, Map as MapIcon, Quote } from "lucide-react";
+import { ArrowRight, Map as MapIcon } from "lucide-react";
 import { DATASET_LAST_UPDATED, FAMILIES, KPI_GROUPS } from "@/data";
 import { getDesign, getProjects, getStats } from "@/lib/data";
 import { buildSearchIndex } from "@/lib/search";
 import { KpiBar } from "@/components/home/KpiBar";
 import { MapPreview } from "@/components/home/MapPreview";
 import { CapacityChart } from "@/components/home/CapacityChart";
-import { CountryBreakdown } from "@/components/home/CountryBreakdown";
 import { HeroSearch } from "@/components/home/HeroSearch";
 import { UpdatesFeed } from "@/components/home/UpdatesFeed";
 import { getFeedItems } from "@/lib/feed";
@@ -39,16 +38,14 @@ export default function Home() {
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Dataset",
-    name: "SMR Atlas — Global Small Modular Reactor Projects",
+    "@type": "WebSite",
+    name: "SMR Atlas",
     description:
-      "Open dataset of small modular reactor projects, designs, developers and policy events worldwide, compiled from IAEA ARIS/PRIS, national regulators and official publications.",
+      "Global intelligence on small modular reactor projects, designs, developers and policy, compiled from IAEA ARIS/PRIS, national regulators and official publications.",
     url: "https://smratlas.com",
-    license: "https://creativecommons.org/licenses/by/4.0/",
     dateModified: DATASET_LAST_UPDATED,
-    creator: { "@type": "Organization", name: "SMR Atlas", url: "https://smratlas.com" },
+    publisher: { "@type": "Organization", name: "SMR Atlas", url: "https://smratlas.com", email: "info@smratlas.com" },
     keywords: ["small modular reactor", "SMR", "nuclear energy", "advanced reactors", "IAEA", "NRC"],
-    distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: "https://smratlas.com/data/projects.csv" }],
   };
 
   return (
@@ -73,8 +70,7 @@ export default function Home() {
               The global atlas of <span className="text-link">small modular reactors</span>
             </h1>
             <p className="mt-4 max-w-xl text-lg text-muted">
-              Every SMR project, design and developer — compiled from IAEA, NRC and national regulators into one citable,
-              open dataset.
+              Every SMR project, design and developer — compiled from IAEA, NRC and national regulators in one place.
             </p>
             <div className="mt-7">
               <HeroSearch index={searchIndex} />
@@ -84,10 +80,10 @@ export default function Home() {
                 <MapIcon className="size-4" aria-hidden />
                 Open interactive map
               </Link>
-              <a href="/data/projects.csv" download className="btn btn-secondary">
-                <Download className="size-4" aria-hidden />
-                Download CSV
-              </a>
+              <Link href="/projects" className="btn btn-secondary">
+                Browse projects
+                <ArrowRight className="size-4" aria-hidden />
+              </Link>
             </div>
           </div>
 
@@ -140,10 +136,7 @@ export default function Home() {
           </div>
           <div>
             <SectionHeader id="pipe-h" kicker="Pipeline" title="What’s in the pipeline" />
-            <div className="space-y-6">
-              <CapacityChart />
-              <CountryBreakdown />
-            </div>
+            <CapacityChart />
           </div>
         </section>
 
@@ -196,27 +189,6 @@ export default function Home() {
           <CompanyHighlights />
         </section>
 
-        {/* Cite / open data band */}
-        <section className="card flex flex-col items-start gap-5 overflow-hidden bg-[linear-gradient(120deg,#005689,color-mix(in_srgb,var(--brand-teal)_30%,#005689))] p-8 text-white sm:flex-row sm:items-center sm:justify-between">
-          <div className="max-w-2xl">
-            <p className="flex items-center gap-2 text-sm font-medium text-white/85">
-              <Quote className="size-4" aria-hidden /> Open data · CC BY 4.0
-            </p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight">Use it, cite it, build on it.</h2>
-            <p className="mt-2 text-sm text-white/85">
-              Every record links to its primary source. Download the full dataset or copy a ready-made citation for your
-              paper, article or report.
-            </p>
-          </div>
-          <div className="flex shrink-0 flex-wrap gap-3">
-            <a href="/data/projects.csv" download className="btn bg-white text-[#0b4f7c] hover:bg-white/90">
-              <Download className="size-4" aria-hidden /> Projects CSV
-            </a>
-            <Link href="/downloads#cite" className="btn border border-white/40 text-white hover:bg-white/10">
-              Cite this data
-            </Link>
-          </div>
-        </section>
       </div>
     </>
   );

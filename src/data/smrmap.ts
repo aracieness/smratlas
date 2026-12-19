@@ -19,7 +19,17 @@ import type {
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type RawProv = Omit<Provenance, "sources"> & { sourceIds: string[] };
-const raw = bundle as any;
+/** Record prose refers to the upstream dataset by name; the site speaks as SMR Atlas. URLs, ids and enum values are left alone. */
+const KEEP = new Set(["origin", "smrmapUrl", "url", "id", "slug", "sourceId", "sourceIds"]);
+const rename = (v: any, key = ""): any =>
+  typeof v === "string"
+    ? KEEP.has(key) || /^https?:/.test(v) ? v : v.replace(/SMRMap/g, "SMR Atlas")
+    : Array.isArray(v)
+      ? v.map((x) => rename(x, key))
+      : v && typeof v === "object"
+        ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, rename(x, k)]))
+        : v;
+const raw = rename(bundle) as any;
 
 export const SMRMAP_META = raw.meta as {
   source: string;

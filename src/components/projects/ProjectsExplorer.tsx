@@ -3,16 +3,14 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ArrowDownUp, Columns3, Download, Map as MapIcon, Search, SlidersHorizontal, X } from "lucide-react";
+import { ArrowDownUp, Columns3, Map as MapIcon, Search, SlidersHorizontal, X } from "lucide-react";
 import {
   activeFilterCount,
   applyFilters,
-  downloadCsv,
   EMPTY_FILTERS,
   filtersFromParams,
   filtersToQuery,
   formatDate,
-  rowsToCsv,
   type FilterKey,
   type ProjectFilters,
   type ProjectRow,
@@ -92,11 +90,6 @@ export function ProjectsExplorer({ rows, facets, initial, interactive }: Props) 
   const toggleCompare = (slug: string) =>
     setCompare((c) => (c.includes(slug) ? c.filter((s) => s !== slug) : c.length < MAX_COMPARE ? [...c, slug] : c));
 
-  const exportCsv = () => {
-    const stamp = new Date().toISOString().slice(0, 10);
-    downloadCsv(rowsToCsv(sorted), `smr-atlas-projects${active ? "-filtered" : ""}-${stamp}.csv`);
-  };
-
   const sortHeader = (key: SortKey, label: string, align: "left" | "right" = "left") => (
     <th scope="col" className={`px-3 py-3 font-medium ${align === "right" ? "text-right" : "text-left"}`} aria-sort={sort.key === key ? (sort.desc ? "descending" : "ascending") : "none"}>
       <button
@@ -148,9 +141,6 @@ export function ProjectsExplorer({ rows, facets, initial, interactive }: Props) 
               {SORTS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
             </select>
           </label>
-          <button type="button" onClick={exportCsv} className="btn btn-secondary" disabled={!sorted.length}>
-            <Download className="size-4" aria-hidden /> CSV
-          </button>
           <Link href={`/map${filtersToQuery(filters)}`} className="btn btn-secondary">
             <MapIcon className="size-4" aria-hidden /> Map
           </Link>

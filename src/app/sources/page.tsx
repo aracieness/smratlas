@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getDesign } from "@/lib/data";
 import { allDesignImages, KIND_LABEL } from "@/lib/images";
-import { DATASET_LAST_UPDATED, SMRMAP_META, SOURCE_RECORDS } from "@/data";
+import { DATASET_LAST_UPDATED, SOURCE_RECORDS } from "@/data";
 import { sourceClassLabel } from "@/lib/labels";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { FilterableList } from "@/components/ui/FilterableList";
@@ -37,7 +37,7 @@ export default function SourcesPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <PageHeader
-        kicker="Open data"
+        kicker="Research"
         title="Sources & documents"
         description={`${SOURCE_RECORDS.length.toLocaleString("en-US")} documents cited by project, design, licensing, policy and agreement records — ${Math.round((primary / SOURCE_RECORDS.length) * 100)}% are primary sources (regulators, governments, companies, academia).`}
         updated={DATASET_LAST_UPDATED}
@@ -83,8 +83,7 @@ export default function SourcesPage() {
         ]}
       />
       <p className="mt-6 text-xs text-muted">
-        Source records are from the {SMRMAP_META.publisher} dataset ({SMRMAP_META.license}, build {SMRMAP_META.buildDate}) plus SMR Atlas curation. Linked documents and quoted text belong to their publishers. See{" "}
-        <Link href="/downloads#license" className="link">license & attribution</Link>.
+        Linked documents and quoted text belong to their publishers.
       </p>
 
       <section id="image-credits" aria-labelledby="img-h" className="mt-12 scroll-mt-28">

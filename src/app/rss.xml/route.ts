@@ -37,7 +37,7 @@ export async function GET() {
     <atom:link href="${BASE}/rss.xml" rel="self" type="application/rss+xml" />
     <description>Dated, sourced updates on small modular reactor projects worldwide.</description>
     <language>en</language>
-    <copyright>CC BY 4.0 — SMR Atlas; includes SMRMap data (CC BY 4.0)</copyright>
+    <copyright>© SMR Atlas</copyright>
     <lastBuildDate>${rfc822(DATASET_LAST_UPDATED)}</lastBuildDate>
 ${items}
   </channel>

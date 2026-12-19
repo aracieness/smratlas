@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Search } from "lucide-react";
+import { Mail, Search } from "lucide-react";
 import { NavLinks } from "./NavLinks";
 import { ThemeToggle } from "./ThemeToggle";
 import { Logo } from "./Logo";
@@ -25,6 +25,15 @@ export function Navbar() {
             <Search className="size-4" aria-hidden />
             Search projects…
           </Link>
+          <a
+            href="mailto:info@smratlas.com"
+            className="flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-sm text-foreground/85 transition-colors hover:border-brand-teal hover:text-link"
+            title="Email info@smratlas.com"
+            aria-label="Email info@smratlas.com"
+          >
+            <Mail className="size-4 text-brand-teal" aria-hidden />
+            <span className="hidden sm:inline xl:hidden">info@smratlas.com</span>
+          </a>
           <ThemeToggle />
         </div>
       </nav>

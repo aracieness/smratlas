@@ -6,17 +6,15 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import * as maplibregl from "maplibre-gl";
 import type { GeoJSONSource, Map as MLMap, MapLayerMouseEvent } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { ArrowRight, Download, List, Search, SlidersHorizontal, X } from "lucide-react";
+import { ArrowRight, List, Search, SlidersHorizontal, X } from "lucide-react";
 import {
   activeFilterCount,
   applyFilters,
   COOLANT_LABEL,
-  downloadCsv,
   EMPTY_FILTERS,
   filtersFromParams,
   filtersToQuery,
   formatDate,
-  rowsToCsv,
   type FilterKey,
   type ProjectFilters,
   type ProjectRow,
@@ -286,9 +284,6 @@ export function MapExplorer({ rows, facets }: { rows: ProjectRow[]; facets: Face
           <span className="text-muted">projects</span>
           <span className="text-border">|</span>
           <button type="button" onClick={() => fitAll()} className="link text-sm font-medium">Fit</button>
-          <button type="button" onClick={() => downloadCsv(rowsToCsv(filtered), "smr-atlas-map-selection.csv")} className="text-muted hover:text-foreground" aria-label="Download visible projects as CSV" title="Download CSV">
-            <Download className="size-4" />
-          </button>
         </div>
       </div>
 

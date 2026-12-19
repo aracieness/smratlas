@@ -10,7 +10,7 @@ export const contentType = "image/png";
 export default function Image() {
   const s = getStats();
   return ogCard({
-    kicker: "Open data · CC BY 4.0",
+    kicker: "Global SMR intelligence",
     title: "Global Small Modular Reactor Atlas",
     subtitle: "Projects, designs, companies and policy — mapped and sourced.",
     stats: [

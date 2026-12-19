@@ -18,32 +18,19 @@ import {
 import { formatDate } from "@/lib/rows-core";
 import type { Policy, Programme, Provenance, RegulatoryAction, SourceRef } from "@/types/smr";
 
-/** Origin + confidence line with CC BY attribution for imported records. */
+/** Review date + confidence line for a record. */
 export function Attribution({ provenance, compact = false }: { provenance: Provenance; compact?: boolean }) {
-  const fromSmrmap = provenance.origin === "smrmap" || provenance.origin === "atlas+smrmap";
   return (
     <div className={`flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted ${compact ? "" : "rounded-lg bg-surface-2 px-3 py-2"}`}>
       <span className="inline-flex items-center gap-1.5">
         <FileCheck2 className="size-3.5 text-brand-emerald" aria-hidden /> Reviewed <time dateTime={provenance.lastVerified} className="font-medium text-foreground">{provenance.lastVerified}</time>
       </span>
       {provenance.confidence && <span>{CONFIDENCE_LABEL[provenance.confidence]}</span>}
-      {fromSmrmap && (
-        <span>
-          Data:{" "}
-          {provenance.smrmapUrl ? (
-            <a href={provenance.smrmapUrl} target="_blank" rel="noopener" className="link">SMRMap</a>
-          ) : (
-            "SMRMap"
-          )}{" "}
-          (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener" className="link">CC BY 4.0</a>)
-          {provenance.origin === "atlas+smrmap" && " + SMR Atlas curation"}
-        </span>
-      )}
     </div>
   );
 }
 
-/** Full sourced record text (SMRMap summary), collapsed by default when long. */
+/** Full sourced record text, collapsed by default when long. */
 export function RecordDetails({ text, provenance }: { text?: string; provenance: Provenance }) {
   if (!text) return null;
   const long = text.length > 600;

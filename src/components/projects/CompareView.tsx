@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Plus, X } from "lucide-react";
-import { BASIS_LABEL, COOLANT_LABEL, downloadCsv, formatDate, rowsToCsv, scopeLabel, type ProjectRow } from "@/lib/rows-core";
+import { BASIS_LABEL, COOLANT_LABEL, formatDate, scopeLabel, type ProjectRow } from "@/lib/rows-core";
 import { StageBadge } from "@/components/ui/StageBadge";
 
 const MAX = 4;
@@ -56,11 +56,6 @@ export function CompareView({ rows }: { rows: ProjectRow[] }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex justify-end">
-        <button type="button" className="btn btn-secondary" onClick={() => downloadCsv(rowsToCsv(selected), "smr-atlas-comparison.csv")}>
-          Export comparison CSV
-        </button>
-      </div>
       <div className="card overflow-x-auto">
         <div className="grid min-w-max text-sm" style={{ gridTemplateColumns: cols }} role="table" aria-label="Project comparison">
           {/* Header row */}

@@ -12,7 +12,7 @@ export const NAV_ITEMS = [
   { href: "/policy", label: "Policy" },
   { href: "/updates", label: "Updates" },
   { href: "/news", label: "News" },
-  { href: "/downloads", label: "Data" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 export function NavLinks() {

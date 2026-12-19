@@ -29,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/history", 0.6),
     page("/reactor-types", 0.6, "monthly"),
     page("/sources", 0.5),
-    page("/downloads", 0.6, "monthly"),
+    page("/contact", 0.4, "monthly"),
     ...getProjects().map((p) => page(`/projects/${p.slug}`, 0.8, "weekly", new Date(p.provenance.lastVerified))),
     ...getDesigns().map((d) => page(`/designs/${d.slug}`, 0.7, "monthly", new Date(d.provenance.lastVerified))),
     ...getCompanies().map((c) => page(`/companies/${c.slug}`, 0.5, "monthly", new Date(c.provenance.lastVerified))),
