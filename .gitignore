@@ -48,3 +48,6 @@ next-env.d.ts
 
 # local data backups (git history replaces these)
 /backups/
+
+# raw upstream snapshots: local only, never published
+/data-sources/
