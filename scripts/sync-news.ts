@@ -113,6 +113,8 @@ async function main() {
     console.log(`  · ${n.publishedAt.slice(0, 10)} ${n.title}\n      [${n.matched.join(", ")}] ${[...names.designs, ...names.countries].join(", ")}`);
   }
   if (DRY) return console.log("  (dry run — nothing written)");
+  // Leave the file untouched when nothing changed, so the scheduled job makes no empty commits.
+  if (JSON.stringify(items) === JSON.stringify(file.items)) return console.log("  (archive unchanged — nothing written)");
   writeFileSync(ARCHIVE, JSON.stringify({ ...file, source: feed.url, updatedAt: now, items }, null, 2) + "\n");
 }
 
