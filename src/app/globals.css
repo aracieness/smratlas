@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+/* Theme is driven by <html data-theme="light|dark">, set before first paint in layout.tsx. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ------------------------------------------------------------------ */
+/* Brand palette (fixed, theme-independent)                            */
+/* ------------------------------------------------------------------ */
+:root {
+  --brand-blue: #0067a5;
+  --brand-teal: #00a6a6;
+  --brand-emerald: #35b86b;
+  --brand-amber: #f0a52b;
+  --brand-coral: #e66b45;
+  --brand-indigo: #7167c8;
+  --brand-sky: #1598c5;
+
+  /* Project stage colors — keep in sync with src/data/taxonomy.ts */
+  --stage-operating: #35b86b;
+  --stage-commissioning: #00a6a6;
+  --stage-construction: #f0a52b;
+  --stage-licensing: #2586c5;
+  --stage-siting: #8b75c9;
+  --stage-announced: #c06bcb;
+  --stage-inactive: #e66b45;
+}
+
+/* ------------------------------------------------------------------ */
+/* Semantic tokens — light (default)                                   */
+/* Text contrast verified ≥ 4.5:1 against --background and --surface.  */
+/* ------------------------------------------------------------------ */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #f3f7fa;
+  --surface: #ffffff;
+  --surface-2: #e9f0f5;
+  --border: #d3dfe8;
+  --foreground: #0e1e2b;
+  --muted: #4a5f70;
+
+  --primary: #0067a5;
+  --primary-hover: #005689;
+  --primary-fg: #ffffff;
+  --accent: #00a6a6;
+  --link: #0067a5;
+  --ring: #1598c5;
+
+  --nav-bg: rgb(255 255 255 / 0.82);
+  --hero-glow: radial-gradient(60rem 28rem at 85% -10%, rgb(0 166 166 / 0.14), transparent 60%),
+    radial-gradient(50rem 26rem at 0% 0%, rgb(0 103 165 / 0.12), transparent 60%);
+  --shadow-card: 0 1px 2px rgb(16 35 51 / 0.06), 0 4px 16px -4px rgb(16 35 51 / 0.08);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #102333;
+  --surface: #152c40;
+  --surface-2: #1b364d;
+  --border: #284760;
+  --foreground: #e8f0f6;
+  --muted: #a3b7c7;
+
+  --primary: #1598c5;
+  --primary-hover: #2aa9d4;
+  --primary-fg: #06131d;
+  --accent: #00a6a6;
+  --link: #4cb7de;
+  --ring: #4cb7de;
+
+  --nav-bg: rgb(16 35 51 / 0.8);
+  --hero-glow: radial-gradient(60rem 28rem at 85% -10%, rgb(0 166 166 / 0.18), transparent 60%),
+    radial-gradient(50rem 26rem at 0% 0%, rgb(21 152 197 / 0.16), transparent 60%);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.25), 0 6px 20px -6px rgb(0 0 0 / 0.45);
+}
+
+/* ------------------------------------------------------------------ */
+/* Tailwind theme bridge: bg-primary, text-muted, bg-stage-operating … */
+/* ------------------------------------------------------------------ */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-accent: var(--accent);
+  --color-link: var(--link);
+  --color-ring: var(--ring);
+
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-emerald: var(--brand-emerald);
+  --color-brand-amber: var(--brand-amber);
+  --color-brand-coral: var(--brand-coral);
+  --color-brand-indigo: var(--brand-indigo);
+  --color-brand-sky: var(--brand-sky);
+
+  --color-stage-operating: var(--stage-operating);
+  --color-stage-commissioning: var(--stage-commissioning);
+  --color-stage-construction: var(--stage-construction);
+  --color-stage-licensing: var(--stage-licensing);
+  --color-stage-siting: var(--stage-siting);
+  --color-stage-announced: var(--stage-announced);
+  --color-stage-inactive: var(--stage-inactive);
+
+  --shadow-card: var(--shadow-card);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Consistent, visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: rgb(0 166 166 / 0.25);
+}
+
+/* ------------------------------------------------------------------ */
+/* Component primitives                                                */
+/* ------------------------------------------------------------------ */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.625rem;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 150ms, border-color 150ms, color 150ms, transform 150ms;
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+@utility btn-primary {
+  background: var(--primary);
+  color: var(--primary-fg);
+  &:hover {
+    background: var(--primary-hover);
+  }
+}
+
+@utility btn-secondary {
+  background: var(--surface);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  &:hover {
+    border-color: var(--brand-teal);
+    color: var(--link);
+  }
+}
+
+@utility card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-card);
+}
+
+@utility link {
+  color: var(--link);
+  text-underline-offset: 3px;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Map marker halo pulse */
+@keyframes map-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.map-pulse {
+  animation: map-pulse 2.8s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-pulse {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* MapLibre popup + controls in brand theme */
+.smr-popup .maplibregl-popup-content {
+  background: var(--surface);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-card);
+  padding: 0.6rem 0.8rem;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  min-width: 12rem;
+}
+.smr-popup.maplibregl-popup-anchor-bottom .maplibregl-popup-tip { border-top-color: var(--surface); }
+.smr-popup.maplibregl-popup-anchor-top .maplibregl-popup-tip { border-bottom-color: var(--surface); }
+.smr-popup.maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: var(--surface); }
+.smr-popup.maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: var(--surface); }
+[data-theme="dark"] .maplibregl-ctrl-group { background: var(--surface); }
+[data-theme="dark"] .maplibregl-ctrl-group button + button { border-top-color: var(--border); }
+[data-theme="dark"] .maplibregl-ctrl button .maplibregl-ctrl-icon { filter: invert(1) hue-rotate(180deg); }
+[data-theme="dark"] .maplibregl-ctrl-attrib { background: rgb(16 35 51 / 0.7); color: var(--muted); }
+[data-theme="dark"] .maplibregl-ctrl-attrib a { color: var(--muted); }

@@ -1,0 +1,850 @@
+{
+  "source": "https://www.world-nuclear-news.org/rss",
+  "publisher": "World Nuclear News",
+  "policy": "Metadata only (title, link, date, section, image URL + credit). Summaries are original SMR Atlas text. Publisher full text is never stored.",
+  "updatedAt": "2026-12-19T17:05:04.440Z",
+  "items": [
+    {
+      "id": "wnn-junk79e3f7",
+      "title": "US data centre developer to evaluate Xe-100 deployment",
+      "url": "https://www.world-nuclear-news.org/articles/us-data-centre-developer-to-evaluate-xe-100-deployment",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-18T12:21:23.000Z",
+      "section": "New Nuclear",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/Xe-100-four-pack-plant-rendering-(X-energy)_23223.jpg",
+        "credit": "X-energy"
+      },
+      "summary": "World Nuclear News report: data centres and agreements news involving the Xe-100 design, X-energy and Amazon (United Kingdom and United States). Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [
+          "GB",
+          "US"
+        ],
+        "companies": [
+          "x-energy",
+          "amazon"
+        ],
+        "designs": [
+          "xe-100"
+        ],
+        "projects": [],
+        "topics": [
+          "data centres",
+          "agreements",
+          "fuel",
+          "construction"
+        ]
+      },
+      "matched": [
+        "Xe-100",
+        "X-energy"
+      ],
+      "firstSeen": "2026-12-19T16:33:48.401Z"
+    },
+    {
+      "id": "wnn-p1g6p08lj6",
+      "title": "Upgraded fuel developed for Akademik Lomonosov",
+      "url": "https://www.world-nuclear-news.org/articles/upgraded-fuel-developed-for-akademik-lomonosov",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-18T10:11:07.000Z",
+      "section": "Uranium & Fuel",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/fnpp_rosatom_730_25491.jpg",
+        "credit": "Rosatom"
+      },
+      "summary": "World Nuclear News report: fuel news involving the KLT-40S design, the RITM-200M design, Rosatom and TVEL (Rosatom Fuel Division) (Russia). Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [
+          "RU"
+        ],
+        "companies": [
+          "rosatom",
+          "tvel-rosatom-fuel-division"
+        ],
+        "designs": [
+          "klt-40s",
+          "ritm-200m"
+        ],
+        "projects": [
+          "akademik-lomonosov"
+        ],
+        "topics": [
+          "fuel"
+        ]
+      },
+      "matched": [
+        "KLT-40S",
+        "RITM-200M"
+      ],
+      "firstSeen": "2026-12-19T16:33:48.401Z"
+    },
+    {
+      "id": "wnn-w4005v2i95",
+      "title": "First criticality for Kaleidos microreactor",
+      "url": "https://www.world-nuclear-news.org/articles/first-criticality-for-kaleidos-microreactor",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-17T14:13:42.000Z",
+      "section": "New Nuclear",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/radiantnuclear_screenshot_70292.jpg",
+        "credit": "Screengrab from Radiant Nuclear video"
+      },
+      "summary": "World Nuclear News report: operation and fuel news involving the Kaleidos design and Idaho National Laboratory (United States). Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [
+          "US"
+        ],
+        "companies": [
+          "idaho-national-laboratory"
+        ],
+        "designs": [
+          "kaleidos"
+        ],
+        "projects": [],
+        "topics": [
+          "operation",
+          "fuel",
+          "licensing",
+          "agreements"
+        ]
+      },
+      "matched": [
+        "microreactor",
+        "Kaleidos"
+      ],
+      "firstSeen": "2026-12-19T16:33:48.401Z"
+    },
+    {
+      "id": "wnn-7x3dwj5yz9",
+      "title": "Blykalla applies for pre-licensing assessment of SMR",
+      "url": "https://www.world-nuclear-news.org/articles/blykalla-applies-for-pre-licensing-assessment-of-smr",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-17T13:56:40.000Z",
+      "section": "Regulation & Safety",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/Gävle(Blykalla)_15805.jpg",
+        "credit": "Blykalla"
+      },
+      "summary": "World Nuclear News report: licensing and policy news involving the SEALER design and Blykalla (Sweden). Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [
+          "SE"
+        ],
+        "companies": [
+          "blykalla"
+        ],
+        "designs": [
+          "sealer"
+        ],
+        "projects": [],
+        "topics": [
+          "licensing",
+          "policy",
+          "financing"
+        ]
+      },
+      "matched": [
+        "small modular reactor",
+        "SMR",
+        "SEALER",
+        "Blykalla"
+      ],
+      "firstSeen": "2026-12-19T16:33:48.401Z"
+    },
+    {
+      "id": "wnn-551uhw7oq2",
+      "title": "Uzbekistan holds SMR talks with Holtec and NuScale",
+      "url": "https://www.world-nuclear-news.org/articles/uzbekistan-holds-smr-talks-with-holtec-and-nuscale",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-17T13:20:28.000Z",
+      "section": "New Nuclear",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/us_uzbek_730_59955.jpg",
+        "credit": "Uzbekistan's president's office"
+      },
+      "summary": "World Nuclear News report: agreements and construction news involving the RITM-200N design and Holtec International (Russia, United States and Uzbekistan). Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [
+          "RU",
+          "US",
+          "UZ"
+        ],
+        "companies": [
+          "holtec-international"
+        ],
+        "designs": [
+          "ritm-200n"
+        ],
+        "projects": [],
+        "topics": [
+          "agreements",
+          "construction",
+          "policy"
+        ]
+      },
+      "matched": [
+        "small modular reactor",
+        "SMR",
+        "RITM-200N"
+      ],
+      "firstSeen": "2026-12-19T16:33:48.401Z"
+    },
+    {
+      "id": "wnn-ktzulr10f5",
+      "title": "Lead melting begins at Newcleo's non-nuclear reactor demonstrator",
+      "url": "https://www.world-nuclear-news.org/articles/lead-melting-begins-at-newcleos-non-nuclear-reactor-demonstrator",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-17T12:21:09.000Z",
+      "section": "New Nuclear",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/PRECURSOR(Newcleo)_41623.jpg",
+        "credit": "Newcleo"
+      },
+      "summary": "World Nuclear News report: supply chain and fuel news involving the LFR-AS-200 design, the LFR-AS-30 design and newcleo (France and Italy). Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [
+          "FR",
+          "IT"
+        ],
+        "companies": [
+          "newcleo"
+        ],
+        "designs": [
+          "lfr-as-200",
+          "lfr-as-30"
+        ],
+        "projects": [],
+        "topics": [
+          "supply chain",
+          "fuel",
+          "licensing",
+          "policy"
+        ]
+      },
+      "matched": [
+        "LFR-AS-200",
+        "LFR-AS-30",
+        "newcleo"
+      ],
+      "firstSeen": "2026-12-19T16:33:48.401Z"
+    },
+    {
+      "id": "wnn-1m1t3fwh2y",
+      "title": "Approval sought for Polish SMR project",
+      "url": "https://www.world-nuclear-news.org/articles/approval-sought-for-polish-smr-project",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-16T16:31:21.000Z",
+      "section": "New Nuclear",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/Patnowapplication(SGE)_38655.jpg",
+        "credit": "SGE"
+      },
+      "summary": "World Nuclear News report: construction and licensing news involving the BWRX-300 design, GVH and ZE PAK (Canada, Poland and United Kingdom). Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [
+          "CA",
+          "PL",
+          "GB",
+          "US"
+        ],
+        "companies": [
+          "ge-vernova-hitachi",
+          "ze-pak"
+        ],
+        "designs": [
+          "bwrx-300"
+        ],
+        "projects": [],
+        "topics": [
+          "construction",
+          "licensing",
+          "financing",
+          "policy"
+        ]
+      },
+      "matched": [
+        "small modular reactor",
+        "SMR",
+        "BWRX-300"
+      ],
+      "firstSeen": "2026-12-19T16:33:48.401Z"
+    },
+    {
+      "id": "wnn-4am4s6jpig",
+      "title": "Kazakhstan, USA sign SMR agreements",
+      "url": "https://www.world-nuclear-news.org/articles/kazakhstan-usa-sign-smr-agreements",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-16T12:38:45.000Z",
+      "section": "Corporate",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/Kazatomprom-KairossupplyagreementDec2026(Kazatomprom)_79336.jpg",
+        "credit": "Kazatomprom"
+      },
+      "summary": "World Nuclear News report: agreements and fuel news involving the BWRX-300 design, the NuScale VOYGR (US460 / NPM) design and Kairos Power (Kazakhstan and United States). Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [
+          "KZ",
+          "US"
+        ],
+        "companies": [
+          "kairos-power"
+        ],
+        "designs": [
+          "bwrx-300",
+          "nuscale-us460",
+          "kp-fhr"
+        ],
+        "projects": [],
+        "topics": [
+          "agreements",
+          "fuel",
+          "policy",
+          "siting"
+        ]
+      },
+      "matched": [
+        "small modular reactor",
+        "SMR",
+        "BWRX-300",
+        "NuScale VOYGR",
+        "KP-FHR commercial plant",
+        "Kairos Power"
+      ],
+      "firstSeen": "2026-12-19T16:33:48.401Z"
+    },
+    {
+      "id": "wnn-1cp7qi25gm0",
+      "title": "Framatome to invest in new forging capacity",
+      "url": "https://www.world-nuclear-news.org/articles/framatome-to-invest-in-new-forging-capacity",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-16T12:09:10.000Z",
+      "section": "Corporate",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/Forging-of-a-shell-for-SGs-at-Le-Creusot-(Framatome)_99334.jpg",
+        "credit": "Framatome"
+      },
+      "summary": "World Nuclear News report: supply chain and construction news involving Framatome Inc. and Framatome (France). Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [
+          "FR"
+        ],
+        "companies": [
+          "framatome-inc",
+          "framatome"
+        ],
+        "designs": [],
+        "projects": [],
+        "topics": [
+          "supply chain",
+          "construction",
+          "policy"
+        ]
+      },
+      "matched": [
+        "small modular reactor",
+        "SMR",
+        "Framatome Inc."
+      ],
+      "firstSeen": "2026-12-19T16:33:48.401Z"
+    },
+    {
+      "id": "wnn-zhc70bijgx",
+      "title": "Nuclear employment saw strong growth in 2025, says IEA",
+      "url": "https://www.world-nuclear-news.org/articles/nuclear-employment-saw-strong-growth-in-2025-says-iea",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-15T16:03:16.000Z",
+      "section": "Corporate",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/Zhaoyuan1firstconcrete(CGN)_26721.jpg",
+        "credit": "CGN"
+      },
+      "summary": "World Nuclear News report: policy and construction news (China). Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [
+          "CN"
+        ],
+        "companies": [],
+        "designs": [],
+        "projects": [],
+        "topics": [
+          "policy",
+          "construction",
+          "supply chain"
+        ]
+      },
+      "matched": [
+        "small modular reactor",
+        "SMR"
+      ],
+      "firstSeen": "2026-12-19T16:33:48.401Z"
+    },
+    {
+      "id": "wnn-1qqxg96kb7o",
+      "title": "Equilibrion to lead UK study on nuclear-derived marine fuels",
+      "url": "https://www.world-nuclear-news.org/articles/equilibrion-to-lead-uk-study-on-nuclear-derived-marine-fuels",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-15T14:34:07.000Z",
+      "section": "Energy & Environment",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/Southampton(ABP)_38956.jpg",
+        "credit": "ABP"
+      },
+      "summary": "World Nuclear News report: fuel and policy news involving the Rolls-Royce SMR design and UK Government (United Kingdom). Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [
+          "GB"
+        ],
+        "companies": [
+          "uk-government"
+        ],
+        "designs": [
+          "rolls-royce-smr"
+        ],
+        "projects": [],
+        "topics": [
+          "fuel",
+          "policy",
+          "financing",
+          "siting"
+        ]
+      },
+      "matched": [
+        "small modular reactor",
+        "SMR",
+        "modular reactor",
+        "Rolls-Royce SMR"
+      ],
+      "firstSeen": "2026-12-19T16:33:48.401Z"
+    },
+    {
+      "id": "wnn-1si4dvg1ck2",
+      "title": "New generation core developed for RITM-200 SMRs, says Rosatom",
+      "url": "https://www.world-nuclear-news.org/articles/new-generation-core-developed-for-ritm-200-smrs-says-rosatom",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-15T10:42:14.000Z",
+      "section": "New Nuclear",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/ritm200_newcore_730_rosatom_93517.jpg",
+        "credit": "Rosatom"
+      },
+      "summary": "World Nuclear News report: fuel and supply chain news involving the RITM-200N design and Rosatom. Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [],
+        "companies": [
+          "rosatom"
+        ],
+        "designs": [
+          "ritm-200n"
+        ],
+        "projects": [],
+        "topics": [
+          "fuel",
+          "supply chain"
+        ]
+      },
+      "matched": [
+        "small modular reactor",
+        "SMR",
+        "RITM-200N",
+        "Rosatom"
+      ],
+      "firstSeen": "2026-12-19T16:33:48.401Z"
+    },
+    {
+      "id": "wnn-1gjst7leznz",
+      "title": "Texas announces recipients of USD345 million nuclear funding",
+      "url": "https://www.world-nuclear-news.org/articles/texas-announces-recipients-of-usd345-million-nuclear-funding",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-14T13:20:02.000Z",
+      "section": "Nuclear Policies",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/HyperscaleCampus(FermiAmerica)_43094_93880.jpg",
+        "credit": "Fermi America"
+      },
+      "summary": "World Nuclear News report: financing and supply chain news involving the BWRX-300 design, the Xe-100 design, Westinghouse and Blue Energy. Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [],
+        "companies": [
+          "westinghouse",
+          "blue-energy"
+        ],
+        "designs": [
+          "bwrx-300",
+          "xe-100",
+          "unity",
+          "pwr-20"
+        ],
+        "projects": [],
+        "topics": [
+          "financing",
+          "supply chain",
+          "construction",
+          "policy"
+        ]
+      },
+      "matched": [
+        "small modular reactor",
+        "microreactor",
+        "modular reactor",
+        "BWRX-300",
+        "Xe-100",
+        "Unity",
+        "PWR-20"
+      ],
+      "firstSeen": "2026-12-19T16:33:48.401Z"
+    },
+    {
+      "id": "wnn-1ezi8yh44gv",
+      "title": "Dukovany project remains on schedule, say ministers",
+      "url": "https://www.world-nuclear-news.org/articles/dukovany-project-remains-on-schedule-say-ministers",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-11T13:48:20.000Z",
+      "section": "New Nuclear",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/czech_skorea_730_92188.jpg",
+        "credit": "Czech Ministry of Industry and Trade"
+      },
+      "summary": "World Nuclear News report: agreements and construction news involving the Rolls-Royce SMR design (Czechia and South Korea). Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [
+          "CZ",
+          "KR"
+        ],
+        "companies": [],
+        "designs": [
+          "rolls-royce-smr"
+        ],
+        "projects": [],
+        "topics": [
+          "agreements",
+          "construction",
+          "policy",
+          "licensing"
+        ]
+      },
+      "matched": [
+        "small modular reactor",
+        "SMR",
+        "Rolls-Royce SMR"
+      ],
+      "firstSeen": "2026-12-19T16:33:48.401Z"
+    },
+    {
+      "id": "wnn-3wk4w5m0if",
+      "title": "Newcleo to build both MOX plant and demonstration reactor at Nogent",
+      "url": "https://www.world-nuclear-news.org/articles/newcleo-to-build-both-mox-plant-and-demonstration-reactor-at-nogent",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-10T15:13:59.000Z",
+      "section": "New Nuclear",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/MOXplantvisualisation(Newcleo)_65982.jpg",
+        "credit": "Newcleo"
+      },
+      "summary": "World Nuclear News report: fuel and supply chain news involving the LFR-AS-200 design, the LFR-AS-30 design and newcleo (France). Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [
+          "FR"
+        ],
+        "companies": [
+          "newcleo"
+        ],
+        "designs": [
+          "lfr-as-200",
+          "lfr-as-30"
+        ],
+        "projects": [],
+        "topics": [
+          "fuel",
+          "supply chain",
+          "policy"
+        ]
+      },
+      "matched": [
+        "LFR-AS-200",
+        "LFR-AS-30",
+        "newcleo"
+      ],
+      "firstSeen": "2026-12-19T16:33:48.401Z"
+    },
+    {
+      "id": "wnn-r8qv6yt1c",
+      "title": "NuScale 'remains committed to finding path forward' for Romania SMR project",
+      "url": "https://www.world-nuclear-news.org/articles/nuscale-remains-committed-to-finding-path-forward-for-romania-smr-project",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-10T12:50:57.000Z",
+      "section": "Corporate",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/NuScale-SMR-plant-design-(NuScale-Power)_81127(1)_29377_69452_91857.jpg",
+        "credit": "NuScale"
+      },
+      "summary": "World Nuclear News report: agreements and financing news involving the NuScale VOYGR (US460 / NPM) design and RoPower Nuclear S.A. (Romania and United States). Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [
+          "RO",
+          "US"
+        ],
+        "companies": [
+          "ropower-nuclear-s-a"
+        ],
+        "designs": [
+          "nuscale-us460"
+        ],
+        "projects": [],
+        "topics": [
+          "agreements",
+          "financing",
+          "licensing"
+        ]
+      },
+      "matched": [
+        "small modular reactor",
+        "SMR",
+        "NuScale VOYGR"
+      ],
+      "firstSeen": "2026-12-19T16:33:48.401Z"
+    },
+    {
+      "id": "wnn-lwv7r2jeq4",
+      "title": "Thorizon enlists Optimex to develop pump for demo MSR",
+      "url": "https://www.world-nuclear-news.org/articles/thorizon-enlists-optimex-to-develop-pump-for-demo-msr",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-09T12:55:18.000Z",
+      "section": "Corporate",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/Thorizon-Optimex(Thorizon)_64897.jpg",
+        "credit": "Thorizon"
+      },
+      "summary": "World Nuclear News report: fuel and supply chain news involving the Thorizon One design and Thorizon. Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [],
+        "companies": [
+          "thorizon"
+        ],
+        "designs": [
+          "thorizon-one"
+        ],
+        "projects": [],
+        "topics": [
+          "fuel",
+          "supply chain",
+          "agreements",
+          "construction"
+        ]
+      },
+      "matched": [
+        "Thorizon One",
+        "Thorizon"
+      ],
+      "firstSeen": "2026-12-19T16:33:48.401Z"
+    },
+    {
+      "id": "wnn-8sm204e75e",
+      "title": "Romania set to restart technology search for SMR project",
+      "url": "https://www.world-nuclear-news.org/articles/romania-set-to-restart-technology-search-for-smr-project",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-09T12:48:55.000Z",
+      "section": "New Nuclear",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/NuScale-SMR-plant-design-(NuScale-Power)_81127(1)_29377_69452.jpg",
+        "credit": "NuScale"
+      },
+      "summary": "World Nuclear News report: agreements and financing news involving the NuScale VOYGR (US460 / NPM) design and RoPower Nuclear S.A. (Romania and United States). Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [
+          "RO",
+          "US"
+        ],
+        "companies": [
+          "ropower-nuclear-s-a"
+        ],
+        "designs": [
+          "nuscale-us460"
+        ],
+        "projects": [],
+        "topics": [
+          "agreements",
+          "financing",
+          "licensing"
+        ]
+      },
+      "matched": [
+        "small modular reactor",
+        "SMR",
+        "NuScale VOYGR"
+      ],
+      "firstSeen": "2026-12-19T16:33:48.401Z"
+    },
+    {
+      "id": "wnn-17oivfk7muq",
+      "title": "Construction firms team up for nuclear projects",
+      "url": "https://www.world-nuclear-news.org/articles/construction-firms-team-up-for-nuclear-projects",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-09T11:41:56.000Z",
+      "section": "Corporate",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/Hyundai-Turner-Hochtief(Turner)_59717.jpg",
+        "credit": "Turner"
+      },
+      "summary": "World Nuclear News report: construction and agreements news involving the Rolls-Royce SMR design (South Korea and United States). Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [
+          "KR",
+          "US"
+        ],
+        "companies": [],
+        "designs": [
+          "rolls-royce-smr"
+        ],
+        "projects": [],
+        "topics": [
+          "construction",
+          "agreements",
+          "policy"
+        ]
+      },
+      "matched": [
+        "small modular reactor",
+        "SMR",
+        "Rolls-Royce SMR"
+      ],
+      "firstSeen": "2026-12-19T16:33:48.401Z"
+    },
+    {
+      "id": "wnn-1ad1fm3zd8",
+      "title": "France set to expand new nuclear programme",
+      "url": "https://www.world-nuclear-news.org/articles/france-launches-second-phase-of-epr2-programme",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-08T14:27:23.000Z",
+      "section": "Nuclear Policies",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/NuclearPolicyCouncil(Elysee)_89091.jpg",
+        "credit": "Élysée"
+      },
+      "summary": "World Nuclear News report: policy and construction news involving the Blue Capsule design (France). Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [
+          "FR"
+        ],
+        "companies": [],
+        "designs": [
+          "blue-capsule"
+        ],
+        "projects": [],
+        "topics": [
+          "policy",
+          "construction",
+          "financing",
+          "fuel"
+        ]
+      },
+      "matched": [
+        "small modular reactor",
+        "SMR",
+        "Blue Capsule"
+      ],
+      "firstSeen": "2026-12-19T16:33:48.401Z"
+    },
+    {
+      "id": "wnn-jj9ywe9ues",
+      "title": "Fuel and materials for US SMR designs to be tested in Dutch reactor",
+      "url": "https://www.world-nuclear-news.org/articles/fuel-and-materials-for-us-smr-designs-to-be-tested-in-dutch-reactor",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-07T16:18:20.000Z",
+      "section": "New Nuclear",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/High-Flux-Reactor-at-Petten-(NRG)_38895_1_33081.jpg",
+        "credit": "NRG"
+      },
+      "summary": "World Nuclear News report: fuel and policy news involving the KRONOS MMR design, Kairos Power and NANO Nuclear Energy (United States). Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [
+          "US"
+        ],
+        "companies": [
+          "kairos-power",
+          "nano-nuclear-energy"
+        ],
+        "designs": [
+          "kronos-mmr"
+        ],
+        "projects": [],
+        "topics": [
+          "fuel",
+          "policy",
+          "licensing",
+          "agreements"
+        ]
+      },
+      "matched": [
+        "SMR",
+        "microreactor",
+        "KRONOS MMR",
+        "Kairos Power",
+        "NANO Nuclear Energy"
+      ],
+      "firstSeen": "2026-12-19T16:33:48.401Z"
+    },
+    {
+      "id": "wnn-15a0howdkmq",
+      "title": "Kaleidos microreactor to start up at test bed 'in days'",
+      "url": "https://www.world-nuclear-news.org/articles/kaleidos-microreactor-to-start-up-at-test-bed-in-days",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-07T15:36:33.000Z",
+      "section": "New Nuclear",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/KaleidosatDOMEscreengrab_48956.jpg",
+        "credit": "Screenshot from Radiant video"
+      },
+      "summary": "World Nuclear News report: operation and fuel news involving the Kaleidos design and Idaho National Laboratory (United States). Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [
+          "US"
+        ],
+        "companies": [
+          "idaho-national-laboratory"
+        ],
+        "designs": [
+          "kaleidos"
+        ],
+        "projects": [],
+        "topics": [
+          "operation",
+          "fuel",
+          "licensing",
+          "policy"
+        ]
+      },
+      "matched": [
+        "small modular reactor",
+        "SMR",
+        "microreactor",
+        "Kaleidos",
+        "Idaho National Laboratory"
+      ],
+      "firstSeen": "2026-12-19T16:33:48.401Z"
+    }
+  ]
+}
