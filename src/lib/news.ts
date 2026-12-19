@@ -1,8 +1,8 @@
 /**
  * Server-side news access: archive (committed JSON, filled by scripts/sync-news.ts)
- * merged with a live, hourly-cached read of the publisher's RSS feed.
+ * merged with a read of the publisher's RSS feed at build time. The site is a
+ * static export: the news-sync workflow rebuilds it whenever the archive changes.
  */
-import { cacheLife } from "next/cache";
 import archive from "@/data/news/wnn-archive.json";
 import type { NewsItem } from "@/types/smr";
 import { mergeNews, parseRss } from "./news-core";
@@ -10,10 +10,12 @@ import { fetchFeed, toNewsItem } from "./news-build";
 
 export { tagNames } from "./news-build";
 
-/** Live layer: re-reads the RSS feed at most hourly (Cache Components). Never throws. */
-async function getLiveNews(): Promise<{ items: NewsItem[]; checkedAt: string; ok: boolean }> {
-  "use cache";
-  cacheLife("hours");
+type Live = { items: NewsItem[]; checkedAt: string; ok: boolean };
+let live: Promise<Live> | undefined;
+/** Live layer: one feed read per build process, shared by every page. Never throws. */
+const getLiveNews = () => (live ??= readFeed());
+
+async function readFeed(): Promise<Live> {
   const checkedAt = new Date().toISOString();
   try {
     const { xml } = await fetchFeed();

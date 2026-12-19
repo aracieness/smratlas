@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 import { getUpdates } from "@/lib/data";
 import { jsonDownload } from "@/lib/export";
 

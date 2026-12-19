@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 import { getPolicies } from "@/lib/data";
 import { jsonDownload } from "@/lib/export";
 

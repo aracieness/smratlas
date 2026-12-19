@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 import { getProjects } from "@/lib/data";
 import { toRow } from "@/lib/rows";
 import { DATASET_LAST_UPDATED } from "@/data";

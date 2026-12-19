@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 import { getCountries } from "@/lib/data";
 import { jsonDownload } from "@/lib/export";
 

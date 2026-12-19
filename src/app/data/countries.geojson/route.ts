@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 import type { Feature, FeatureCollection, Geometry, Position } from "geojson";
 import { COUNTRIES } from "@/lib/geo";
 

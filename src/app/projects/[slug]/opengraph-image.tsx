@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 import { FAMILIES, STAGES } from "@/data";
 import { getCountryByCode, getDesign, getProject, getProjects } from "@/lib/data";
 import { formatDate } from "@/lib/rows-core";

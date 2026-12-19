@@ -14,7 +14,7 @@ npm run dev          # http://localhost:3000
 | Script | What it does |
 | --- | --- |
 | `npm run dev` | Development server |
-| `npm run build` / `npm start` | Production build (≈1,700 static pages) and server |
+| `npm run build` | Static export to `out/` (≈1,700 pages) |
 | `npm run typecheck` | `next typegen` + `tsc --noEmit` |
 | `npm run lint` | ESLint |
 | `npm run check:data` | Validates every data record, image licence and the news archive |
@@ -32,7 +32,7 @@ npm run dev          # http://localhost:3000
 
 - `src/lib/news-core.ts`: RSS parsing, SMR relevance scoring, tagging, de-duplication (pure functions).
 - `src/lib/news-build.ts`: builds the tag lexicon from the dataset.
-- `src/lib/news.ts`: runtime layer, re-reads the feed at most hourly (`"use cache"` + `cacheLife("hours")`) and merges it with the archive.
+- `src/lib/news.ts`: reads the feed at build time and merges it with the archive.
 - `scripts/sync-news.ts` + `.github/workflows/news-sync.yml`: every 3 hours, appends new SMR articles to `src/data/news/wnn-archive.json` and commits it.
 - **Content policy:** only title, link, date, section and image URL + credit are stored. Summaries are original. The publisher's full text is never stored (enforced by `check:data`).
 - **Summaries:** set the `ANTHROPIC_API_KEY` repository secret to have Claude write 2–3 sentence summaries (rejected if they copy 8+ consecutive words from the source). Without it, a template summary built from the tags is used.
@@ -43,7 +43,11 @@ Design images live in `public/images/designs/<design>/` and are listed in `src/d
 
 ## Deployment
 
-Any Node host that runs `next start` (e.g. Vercel). The news page revalidates hourly on the server. For the scheduled archive sync, push the repository to GitHub and enable Actions with write permission.
+The site is a static export (`output: "export"`, written to `out/`) hosted on **GitHub Pages** at smratlas.com (`public/CNAME`).
+
+- `.github/workflows/deploy-pages.yml` builds and publishes on every push to `main` and after every news-sync run.
+- `scripts/flatten-segments.mjs` (runs after `next build`) adds the prefetch file names the router requests, since a static host has no rewrites.
+- News: `src/lib/news.ts` reads the RSS feed once per build; with the 3-hourly sync the site is at most ~3 hours behind the feed.
 
 ## Licence
 

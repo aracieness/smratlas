@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 import type { MetadataRoute } from "next";
 import { DATASET_LAST_UPDATED } from "@/data";
 import { getCompanies, getCountries, getDesigns, getPolicies, getProgrammes, getProjects } from "@/lib/data";

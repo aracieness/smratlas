@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 import { SOURCE_RECORDS } from "@/data";
 import { sourceClassLabel } from "@/lib/labels";
 import type { ListItem } from "@/components/ui/FilterableList";

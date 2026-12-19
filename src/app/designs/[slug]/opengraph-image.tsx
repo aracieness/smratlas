@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 import { FAMILIES } from "@/data";
 import { getCompany, getDesign, getProjectsByDesign, getDesigns } from "@/lib/data";
 import { FAMILY_COLOR } from "@/components/ui/FamilyGlyph";

@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 import { getProjects } from "@/lib/data";
 import { projectsToCsv } from "@/lib/csv";
 

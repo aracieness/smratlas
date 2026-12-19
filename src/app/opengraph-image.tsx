@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 import { getStats } from "@/lib/data";
 import { ogCard, OG_SIZE } from "@/lib/og";
 

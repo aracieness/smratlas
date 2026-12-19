@@ -1,5 +1,5 @@
 # Checks the World Nuclear News RSS feed every 3 hours, adds new SMR articles to
-# src/data/news/wnn-archive.json and commits the change (which triggers a redeploy).
+# src/data/news/wnn-archive.json and commits the change (the deploy-pages workflow then rebuilds the site).
 # Optional secret ANTHROPIC_API_KEY enables original AI-written summaries; without it
 # a template summary built from the tags is used. A feed outage never fails the job.
 name: news-sync

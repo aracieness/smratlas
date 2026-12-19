@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 import { DATASET_LAST_UPDATED } from "@/data";
 import { getFeedItems } from "@/lib/feed";
 import { CATEGORY_META } from "@/lib/categories";
