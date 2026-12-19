@@ -29,9 +29,13 @@ export function ContactForm() {
     setMailto(`mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
     setStatus("sending");
 
+    // The relay can be slow; never leave the visitor waiting longer than this.
+    const timeout = new AbortController();
+    const timer = setTimeout(() => timeout.abort(), 25_000);
     try {
       const res = await fetch(ENDPOINT, {
         method: "POST",
+        signal: timeout.signal,
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           name: v("name"),
@@ -51,6 +55,8 @@ export function ContactForm() {
       form.reset();
     } catch {
       setStatus("error");
+    } finally {
+      clearTimeout(timer);
     }
   };
 
