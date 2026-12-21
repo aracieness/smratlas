@@ -2,8 +2,121 @@
   "source": "https://www.world-nuclear-news.org/rss",
   "publisher": "World Nuclear News",
   "policy": "Metadata only (title, link, date, section, image URL + credit). Summaries are original SMR Atlas text. Publisher full text is never stored.",
-  "updatedAt": "2026-12-19T19:34:42.481Z",
+  "updatedAt": "2026-12-21T21:08:54.561Z",
   "items": [
+    {
+      "id": "wnn-ynag5mjv6w",
+      "title": "First criticality for MARVEL research reactor",
+      "url": "https://www.world-nuclear-news.org/articles/first-criticality-for-marvel-research-reactor",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-21T15:46:13.000Z",
+      "section": "New Nuclear",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/MARVEL(INL)_63516.jpg",
+        "credit": "INL"
+      },
+      "summary": "World Nuclear News report: operation and fuel news involving the MARVEL design and Idaho National Laboratory (United States). Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [
+          "US"
+        ],
+        "companies": [
+          "idaho-national-laboratory"
+        ],
+        "designs": [
+          "marvel"
+        ],
+        "projects": [],
+        "topics": [
+          "operation",
+          "fuel",
+          "supply chain"
+        ]
+      },
+      "matched": [
+        "microreactor",
+        "MARVEL",
+        "Idaho National Laboratory"
+      ],
+      "firstSeen": "2026-12-21T21:08:54.561Z"
+    },
+    {
+      "id": "wnn-1l0n2ava5v5",
+      "title": "Amazon, Vistra, X-energy announce Pennsylvania SMR project",
+      "url": "https://www.world-nuclear-news.org/articles/amazon-vistra-x-energy-announce-pennsylvania-smr-project",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-21T13:42:04.000Z",
+      "section": "New Nuclear",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/Amazonwebservicesgeneric(AWS)_63119.jpg",
+        "credit": "Amazon Web Services"
+      },
+      "summary": "World Nuclear News report: agreements and construction news involving the Xe-100 design, X-energy and Amazon (United States). Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [
+          "US"
+        ],
+        "companies": [
+          "x-energy",
+          "amazon"
+        ],
+        "designs": [
+          "xe-100"
+        ],
+        "projects": [],
+        "topics": [
+          "agreements",
+          "construction",
+          "licensing",
+          "fuel"
+        ]
+      },
+      "matched": [
+        "small modular reactor",
+        "SMR",
+        "Xe-100",
+        "X-energy"
+      ],
+      "firstSeen": "2026-12-21T21:08:54.561Z"
+    },
+    {
+      "id": "wnn-qi1yanbz7t",
+      "title": "Proposals invited for SMR project in Argentina",
+      "url": "https://www.world-nuclear-news.org/articles/proposals-invited-for-smr-project-in-argentina",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-21T11:57:16.000Z",
+      "section": "New Nuclear",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/Atucha-site-(NASA)_38085(1)_87511.jpg"
+      },
+      "summary": "World Nuclear News report: construction and financing news involving the ACR-300 design and Meitner Energy (Argentina and United States). Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [
+          "AR",
+          "US"
+        ],
+        "companies": [
+          "meitner-energy"
+        ],
+        "designs": [
+          "acr-300"
+        ],
+        "projects": [],
+        "topics": [
+          "construction",
+          "financing"
+        ]
+      },
+      "matched": [
+        "small modular reactor",
+        "SMR",
+        "ACR-300"
+      ],
+      "firstSeen": "2026-12-21T21:08:54.561Z"
+    },
     {
       "id": "wnn-junk79e3f7",
       "title": "US data centre developer to evaluate Xe-100 deployment",
