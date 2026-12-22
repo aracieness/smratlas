@@ -35,7 +35,7 @@ export function FamilyExplorer() {
             </div>
             <h3 className="mt-3 text-sm leading-snug font-semibold group-hover:text-link">{meta.longName}</h3>
             <p className="mt-1 line-clamp-2 text-xs text-muted">{ds.map((d) => d.name).join(", ")}</p>
-            <dl className="mt-auto flex gap-4 pt-3 text-xs">
+            <dl className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-3 text-xs">
               <div>
                 <dt className="text-muted">Designs</dt>
                 <dd className="font-semibold tabular-nums">{ds.length}</dd>

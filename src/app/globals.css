@@ -227,3 +227,10 @@ body {
 [data-theme="dark"] .maplibregl-ctrl button .maplibregl-ctrl-icon { filter: invert(1) hue-rotate(180deg); }
 [data-theme="dark"] .maplibregl-ctrl-attrib { background: rgb(16 35 51 / 0.7); color: var(--muted); }
 [data-theme="dark"] .maplibregl-ctrl-attrib a { color: var(--muted); }
+
+/* Long names must not stretch grid columns past the screen on phones. */
+@layer base {
+  .grid > * {
+    min-width: 0;
+  }
+}

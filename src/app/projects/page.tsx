@@ -9,7 +9,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 export const metadata: Metadata = {
   title: "SMR Projects Database",
   description:
-    "Filter every small modular reactor project worldwide by stage, country, reactor type, coolant and developer. Compare up to four projects and export to CSV.",
+    "Filter every small modular reactor project worldwide by stage, country, reactor type, coolant and developer. Compare up to four projects side by side.",
   alternates: { canonical: "/projects" },
 };
 
@@ -21,7 +21,7 @@ export default function ProjectsPage() {
       <PageHeader
         kicker="Database"
         title="SMR projects"
-        description={`${rows.length} projects tracked worldwide. Filter, compare up to four side by side, or export exactly what you see to CSV.`}
+        description={`${rows.length} projects tracked worldwide. Filter by stage, country, reactor type or developer, and compare up to four side by side.`}
         updated={DATASET_LAST_UPDATED}
       />
       {/* Fallback = full, unfiltered list prerendered in HTML (crawlable); URL filters apply on hydration. */}

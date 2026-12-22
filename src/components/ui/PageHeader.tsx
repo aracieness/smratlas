@@ -20,7 +20,7 @@ export function PageHeader({
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
         {description && <p className="mt-2 text-muted">{description}</p>}
       </div>
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         {updated && (
           <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-1 text-xs text-muted">
             <span className="size-1.5 rounded-full bg-brand-emerald" aria-hidden />

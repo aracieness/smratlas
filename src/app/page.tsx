@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Map as MapIcon } from "lucide-react";
 import { DATASET_LAST_UPDATED, FAMILIES, KPI_GROUPS } from "@/data";
@@ -14,6 +15,10 @@ import { FamilyExplorer } from "@/components/home/FamilyExplorer";
 import { CompanyHighlights } from "@/components/home/CompanyHighlights";
 import { StageBadge } from "@/components/ui/StageBadge";
 import { CountUp } from "@/components/ui/CountUp";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/", types: { "application/rss+xml": "/rss.xml" } },
+};
 
 function SectionHeader({ id, title, kicker, href, linkLabel }: { id: string; title: string; kicker?: string; href?: string; linkLabel?: string }) {
   return (

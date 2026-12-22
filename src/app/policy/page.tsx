@@ -116,7 +116,7 @@ export default function PolicyPage() {
           {summaries.map(({ country: c, projects, byGroup }) => (
             <article key={c.code} id={c.slug} className="card flex scroll-mt-24 flex-col p-5">
               <header className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-3">
+                <div className="flex shrink-0 items-center gap-3">
                   <span className="grid size-10 place-items-center rounded-lg bg-surface-2 font-mono text-sm font-bold">{c.code}</span>
                   <div>
                     <h3 className="font-semibold">
@@ -127,11 +127,11 @@ export default function PolicyPage() {
                 </div>
                 {c.regulator && (
                   c.regulator.url ? (
-                    <a href={c.regulator.url} target="_blank" rel="noopener" className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--brand-indigo)_12%,transparent)] px-2.5 py-1 text-xs font-semibold hover:text-link" title={c.regulator.name}>
-                      {c.regulator.acronym} <ExternalLink className="size-3" aria-hidden />
+                    <a href={c.regulator.url} target="_blank" rel="noopener" className="inline-flex min-w-0 items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--brand-indigo)_12%,transparent)] px-2.5 py-1 text-xs font-semibold hover:text-link" title={c.regulator.name}>
+                      <span className="truncate">{c.regulator.acronym}</span> <ExternalLink className="size-3 shrink-0" aria-hidden />
                     </a>
                   ) : (
-                    <span className="shrink-0 rounded-full bg-[color-mix(in_srgb,var(--brand-indigo)_12%,transparent)] px-2.5 py-1 text-xs font-semibold" title={c.regulator.name}>{c.regulator.acronym}</span>
+                    <span className="min-w-0 truncate rounded-full bg-[color-mix(in_srgb,var(--brand-indigo)_12%,transparent)] px-2.5 py-1 text-xs font-semibold" title={c.regulator.name}>{c.regulator.acronym}</span>
                   )
                 )}
               </header>

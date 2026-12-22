@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "postbuild": "node scripts/flatten-segments.mjs",
+    "postbuild": "node scripts/flatten-segments.mjs && node scripts/name-share-images.mjs",
     "start": "next start",
     "lint": "eslint",
     "check:data": "tsx scripts/check-data.ts",

@@ -39,7 +39,7 @@ export function CompanyHighlights({ limit = 9 }: { limit?: number }) {
                   <span className="rounded border border-border px-1 font-mono text-[10px] text-muted" title={country?.name}>{company.countryCode}</span>
                 </div>
                 <p className="truncate text-xs text-muted">{designs.map((d) => d.name).join(" · ")}</p>
-                <div className="mt-2.5 flex items-center gap-1.5">
+                <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
                   {projects.map((p) => (
                     <span
                       key={p.slug}

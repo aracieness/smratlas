@@ -44,10 +44,10 @@ export default function CompaniesPage() {
         description={`${all.length} vendors, utilities and agencies linked to tracked SMR projects and designs.`}
         updated={DATASET_LAST_UPDATED}
         actions={
-          <nav aria-label="Jump to group" className="flex gap-1.5">
+          <nav aria-label="Jump to group" className="flex flex-wrap gap-1.5">
             {groups.map((g) => (
               <a key={g.id} href={`#${g.id}`} className="rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-muted hover:border-brand-teal hover:text-foreground">
-                {g.title.split(" ")[0]} <span className="tabular-nums">{g.items.length}</span>
+                {g.title.split(/[ ,]/)[0]} <span className="tabular-nums">{g.items.length}</span>
               </a>
             ))}
           </nav>
@@ -77,7 +77,7 @@ export default function CompaniesPage() {
                     <p className="mt-3 line-clamp-3 text-sm text-foreground/85">{c.summary}</p>
                     <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-3 text-xs text-muted">
                       {designs.length > 0 && <span>{designs.map((d) => d.name).join(", ")}</span>}
-                      <span className="ml-auto flex items-center gap-1.5">
+                      <span className="ml-auto flex flex-wrap items-center gap-1.5">
                         {projects.map((p) => (
                           <span key={p.slug} className="size-2.5 rounded-full" style={{ backgroundColor: STAGES[p.stage].color }} title={`${p.shortName} — ${STAGES[p.stage].label}`} />
                         ))}

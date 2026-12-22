@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/countries/[slug]"
     title,
     description: description.slice(0, 300),
     alternates: { canonical: `/countries/${slug}` },
-    openGraph: { title, description, url: `/countries/${slug}` },
+    openGraph: { title, description, url: `/countries/${slug}`, images: ["/opengraph-image"] },
   };
 }
 

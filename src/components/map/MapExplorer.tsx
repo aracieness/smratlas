@@ -76,7 +76,10 @@ export function MapExplorer({ rows, facets }: { rows: ProjectRow[]; facets: Face
   const params = useSearchParams();
   const [filters, setFilters] = useState<ProjectFilters>(() => filtersFromParams(params));
   const [selected, setSelected] = useState<string | null>(params.get("focus"));
-  const [panel, setPanel] = useState<"filters" | "list" | null>("filters");
+  const [panel, setPanel] = useState<"filters" | "list" | null>(() =>
+    // Client-only component. On small screens the panel covers the map, so start with it closed.
+    typeof window !== "undefined" && window.innerWidth < 1024 ? null : "filters",
+  );
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
   const [ready, setReady] = useState(false);
