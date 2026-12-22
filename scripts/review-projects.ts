@@ -11,7 +11,7 @@
  * Flags: --days=8 (news window)  --today=YYYY-MM-DD (for testing)
  */
 import { readFileSync } from "node:fs";
-import { developments, projects, updates } from "../src/data";
+import { developments, programmes, projects, updates } from "../src/data";
 import { canonicalUrl } from "../src/lib/news-core";
 import type { NewsItem, Project } from "../src/types/smr";
 
@@ -57,7 +57,7 @@ function score(n: NewsItem, p: Project, title: Set<string>) {
   return (named ? 4 : 0) + (design ? 2 : 0) + (country ? 1 : 0) + Math.min(partners, 2);
 }
 
-const cited = new Set([...projects.flatMap((p) => p.provenance.sources), ...developments.flatMap((d) => d.provenance.sources), ...updates.map((u) => u.source)].map((s) => canonicalUrl(s.url)));
+const cited = new Set([...projects.flatMap((p) => p.provenance.sources), ...developments.flatMap((d) => d.provenance.sources), ...programmes.flatMap((g) => g.provenance.sources), ...updates.map((u) => u.source)].map((s) => canonicalUrl(s.url)));
 const archive = (JSON.parse(readFileSync("src/data/news/wnn-archive.json", "utf8")) as { items: NewsItem[] }).items;
 const recent = archive.filter((n) => n.publishedAt.slice(0, 10) >= daysBefore(days) && n.publishedAt.slice(0, 10) <= today && !cited.has(canonicalUrl(n.url)));
 

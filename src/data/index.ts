@@ -14,11 +14,11 @@ import { countries as curatedCountries } from "./countries";
 import { COMPANY_LINKS, DESIGN_LINKS, PROJECT_LINKS } from "./smrmap-links";
 import { mergeAll, mergeCompany, mergeDesign, mergeProject } from "./merge";
 import { countryName, countrySlug, REGION } from "./regions";
-import { newCompanies, reviseDesigns, reviseDevelopments, reviseProjects, revisionSources, REVIEW_DATE } from "./revisions";
+import { newCompanies, reviseDesigns, reviseDevelopments, reviseProgrammes, reviseProjects, revisionSources, REVIEW_DATE } from "./revisions";
 import {
   developments as importedDevelopments,
   policies,
-  programmes,
+  programmes as importedProgrammes,
   regulatoryActions,
   smrmapCompanies,
   smrmapDesigns,
@@ -30,8 +30,9 @@ import {
 export { updates } from "./updates";
 export { STAGES, STAGE_ORDER, FAMILIES, KPI_GROUPS } from "./taxonomy";
 export { SRC } from "./sources";
-export { policies, programmes, regulatoryActions, SMRMAP_META };
+export { policies, regulatoryActions, SMRMAP_META };
 
+export const programmes = reviseProgrammes(importedProgrammes);
 export const developments = reviseDevelopments(importedDevelopments);
 export const SOURCE_RECORDS = [...importedSources, ...revisionSources];
 
