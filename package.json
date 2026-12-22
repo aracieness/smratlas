@@ -5,10 +5,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "postbuild": "node scripts/flatten-segments.mjs && node scripts/name-share-images.mjs",
+    "postbuild": "node scripts/flatten-segments.mjs && node scripts/name-share-images.mjs && node scripts/add-csp.mjs",
     "start": "next start",
     "lint": "eslint",
     "check:data": "tsx scripts/check-data.ts",
+    "check:security": "tsx scripts/check-security.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "predev": "node scripts/copy-maplibre-worker.mjs",
     "prebuild": "node scripts/copy-maplibre-worker.mjs",

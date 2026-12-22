@@ -49,5 +49,8 @@ next-env.d.ts
 # local data backups (git history replaces these)
 /backups/
 
+# security audit reports: this repository is public, so keep them local
+/security-audit/
+
 # raw upstream snapshots: local only, never published
 /data-sources/
