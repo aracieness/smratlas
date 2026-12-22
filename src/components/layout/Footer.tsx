@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { DATASET_LAST_UPDATED } from "@/data";
 import { Logo } from "./Logo";
+import { LINKEDIN_URL, LinkedInIcon } from "./LinkedIn";
 
 const COLUMNS = [
   { title: "Explore", links: [["/projects", "Projects"], ["/map", "Interactive map"], ["/designs", "Reactor designs"], ["/reactor-types", "Reactor types"], ["/companies", "Companies"], ["/history", "History"]] },
@@ -25,6 +26,11 @@ export function Footer() {
             Last updated {DATASET_LAST_UPDATED}
             <br />
             <a href="mailto:info@smratlas.com" className="link">info@smratlas.com</a>
+            <br />
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1.5 text-foreground/85 hover:text-link">
+              <LinkedInIcon className="size-3.5 text-[#0a66c2]" />
+              Follow us on LinkedIn
+            </a>
             <br />
             Quoted text and linked documents belong to their publishers.
           </p>

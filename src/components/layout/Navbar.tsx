@@ -3,6 +3,7 @@ import { Mail, Search } from "lucide-react";
 import { NavLinks } from "./NavLinks";
 import { ThemeToggle } from "./ThemeToggle";
 import { Logo } from "./Logo";
+import { LINKEDIN_URL, LinkedInIcon } from "./LinkedIn";
 
 export function Navbar() {
   return (
@@ -33,6 +34,16 @@ export function Navbar() {
           >
             <Mail className="size-4 text-brand-teal" aria-hidden />
             <span className="hidden sm:inline xl:hidden">info@smratlas.com</span>
+          </a>
+          <a
+            href={LINKEDIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="grid size-9 shrink-0 place-items-center rounded-lg border border-border bg-surface text-[#0a66c2] transition-colors hover:border-[#0a66c2]"
+            title="SMR Atlas on LinkedIn"
+            aria-label="SMR Atlas on LinkedIn"
+          >
+            <LinkedInIcon className="size-4" />
           </a>
           <ThemeToggle />
         </div>
