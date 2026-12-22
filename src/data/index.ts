@@ -3,6 +3,7 @@
  *
  * Records = curated Atlas seed (./projects, ./designs, …) merged with the
  * imported SMRMap dataset (CC BY 4.0, ./generated/smrmap.json). See ./merge.ts.
+ * Later corrections and additions live in ./revisions.ts.
  * Server-only — client components import ./taxonomy or lib/*-core instead.
  */
 import type { Country, Milestone, Project } from "@/types/smr";
@@ -13,8 +14,9 @@ import { countries as curatedCountries } from "./countries";
 import { COMPANY_LINKS, DESIGN_LINKS, PROJECT_LINKS } from "./smrmap-links";
 import { mergeAll, mergeCompany, mergeDesign, mergeProject } from "./merge";
 import { countryName, countrySlug, REGION } from "./regions";
+import { newCompanies, reviseDesigns, reviseDevelopments, reviseProjects, revisionSources, REVIEW_DATE } from "./revisions";
 import {
-  developments,
+  developments as importedDevelopments,
   policies,
   programmes,
   regulatoryActions,
@@ -22,16 +24,19 @@ import {
   smrmapDesigns,
   smrmapProjects,
   SMRMAP_META,
-  SOURCE_RECORDS,
+  SOURCE_RECORDS as importedSources,
 } from "./smrmap";
 
 export { updates } from "./updates";
 export { STAGES, STAGE_ORDER, FAMILIES, KPI_GROUPS } from "./taxonomy";
 export { SRC } from "./sources";
-export { developments, policies, programmes, regulatoryActions, SMRMAP_META, SOURCE_RECORDS };
+export { policies, programmes, regulatoryActions, SMRMAP_META };
 
-export const designs = mergeAll(curatedDesigns, smrmapDesigns, DESIGN_LINKS, mergeDesign);
-export const companies = mergeAll(curatedCompanies, smrmapCompanies, COMPANY_LINKS, mergeCompany);
+export const developments = reviseDevelopments(importedDevelopments);
+export const SOURCE_RECORDS = [...importedSources, ...revisionSources];
+
+export const designs = reviseDesigns(mergeAll(curatedDesigns, smrmapDesigns, DESIGN_LINKS, mergeDesign));
+export const companies = [...mergeAll(curatedCompanies, smrmapCompanies, COMPANY_LINKS, mergeCompany), ...newCompanies];
 
 /** Project timelines = dated SMRMap developments + curated achieved milestones not already recorded. */
 function withTimeline(p: Project): Project {
@@ -50,7 +55,7 @@ function withTimeline(p: Project): Project {
   const extra = p.timeline.filter((m) => !evts.some((e) => e.date.slice(0, 7) === m.date.slice(0, 7)));
   return { ...p, timeline: [...evts, ...extra].sort((a, b) => a.date.localeCompare(b.date)) };
 }
-export const projects = mergeAll(curatedProjects, smrmapProjects, PROJECT_LINKS, mergeProject).map(withTimeline);
+export const projects = reviseProjects(mergeAll(curatedProjects, smrmapProjects, PROJECT_LINKS, mergeProject)).map(withTimeline);
 
 /** Every country referenced by a project, company, agreement, policy or licensing action. */
 function buildCountries(): Country[] {
@@ -85,4 +90,4 @@ function buildCountries(): Country[] {
 export const countries = buildCountries();
 
 /** Date of the last dataset-wide review; shown in the "Last Updated" badge. */
-export const DATASET_LAST_UPDATED = SMRMAP_META.buildDate;
+export const DATASET_LAST_UPDATED = [SMRMAP_META.buildDate, REVIEW_DATE].sort()[1];

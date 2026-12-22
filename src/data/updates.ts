@@ -6,6 +6,25 @@ const wnn = (title: string, date: string): SourceRef => ({ ...SRC.wnn, title, da
 /** Newest first. Each update must cite one source; link deep URLs during verification. */
 export const updates: Update[] = [
   {
+    slug: "2026-12-blykalla-ssm-preliminary-decision",
+    date: "2026-12-17",
+    precision: "day",
+    title: "Blykalla seeks preliminary decision on SEALER design from Swedish regulator",
+    summary:
+      "World Nuclear News reported on 17 December 2026 that Blykalla asked the Swedish Radiation Safety Authority whether the SEALER design's barriers and defence-in-depth meet legal requirements. A preliminary decision would not be a construction permit.",
+    category: "regulatory",
+    countryCodes: ["SE"],
+    projectSlugs: ["sealer-norrsundet", "sealer-untra"],
+    companySlugs: ["blykalla"],
+    designSlugs: ["sealer"],
+    source: {
+      title: "Blykalla applies for pre-licensing assessment of SMR",
+      url: "https://www.world-nuclear-news.org/articles/blykalla-applies-for-pre-licensing-assessment-of-smr",
+      publisher: "World Nuclear News",
+      date: "2026-12-17",
+    },
+  },
+  {
     slug: "2025-11-uk-selects-wylfa",
     date: "2025-11",
     precision: "month",
