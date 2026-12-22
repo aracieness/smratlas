@@ -16,6 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://smratlas.com"),
+  verification: { google: "I54K2uxrZRvERLESgEwc3N5ObRBtEZHghBIgjrgMejo" },
   alternates: { types: { "application/rss+xml": [{ url: "/rss.xml", title: "SMR Atlas — Updates" }] } },
   title: {
     default: "SMR Atlas — Global Small Modular Reactor Intelligence",
