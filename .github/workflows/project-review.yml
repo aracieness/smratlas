@@ -1,0 +1,42 @@
+# Every Monday 08:00 (Türkiye), lists project records that may need a manual check
+# (recent news, passed targets) and opens a GitHub issue assigned to the repo owner.
+# It never changes site data. No issue is opened when there is nothing new.
+name: project-review
+
+on:
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: project-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run --silent review:projects > review.md
+      - name: Open an issue if there is something to check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s review.md ]; then
+            echo "Nothing to review this week."
+            exit 0
+          fi
+          cat review.md >> "$GITHUB_STEP_SUMMARY"
+          gh label create project-review --color 2586C5 --description "Weekly project check" --force
+          gh issue create --title "Haftalık proje kontrolü: $(date -u +%F)" \
+            --body-file review.md --label project-review --assignee "$GITHUB_REPOSITORY_OWNER"

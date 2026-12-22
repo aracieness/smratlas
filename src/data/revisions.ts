@@ -26,6 +26,7 @@ const S = {
   kaleidosDoe: src("doe-kaleidos-criticality-20261216", "Department of Energy's Office of Nuclear Energy Celebrates Radiant Microreactor Achieving Criticality", "https://www.energy.gov/node/4861947", "U.S. Department of Energy", "2026-12-16", "government_primary"),
   kaleidosWnn: src("wnn-kaleidos-criticality-20261217", "First criticality for Kaleidos microreactor", "https://www.world-nuclear-news.org/articles/first-criticality-for-kaleidos-microreactor", "World Nuclear News", "2026-12-17", "reputable_press"),
   beaverVistra: src("vistra-beaver-valley-20261221", "Vistra, Amazon, and X-energy Partner to Advance Development of 1-Gigawatt Advanced Nuclear Project in PJM", "https://www.sec.gov/Archives/edgar/data/0001692819/000114036126048913/ef20088225_ex99-1.htm", "Vistra Corp. / SEC EDGAR", "2026-12-21", "company_primary"),
+  beaverWnn: src("wnn-beaver-valley-20261221", "Amazon, Vistra, X-energy announce Pennsylvania SMR project", "https://www.world-nuclear-news.org/articles/amazon-vistra-x-energy-announce-pennsylvania-smr-project", "World Nuclear News", "2026-12-21", "reputable_press"),
   darlingtonWnn: src("wnn-darlington-revision-20261111", "OPG set to revise timeline and cost of first SMR unit", "https://www.world-nuclear-news.org/articles/opg-to-revise-timeline-and-cost-of-first-smr-unit", "World Nuclear News", "2026-11-11", "reputable_press"),
   patnowWnn: src("wnn-patnow-application-20261216", "Approval sought for Polish SMR project", "https://www.world-nuclear-news.org/articles/approval-sought-for-polish-smr-project", "World Nuclear News", "2026-12-16", "reputable_press"),
   patnowZg: src("zg-patnow-application-20261215", "PAK BWRX S.A. applies for a decision-in-principle for six SMRs at Pątnów (in Polish)", "https://zielonagospodarka.pl/pak-bwrx-sa-zlozyla-wniosek-o-wydanie-decyzji-zasadniczej-na-budowe-szesciu-smr-w-patnowie-24124", "ZielonaGospodarka.pl", "2026-12-15", "reputable_press"),
@@ -120,7 +121,7 @@ const newProjects: Project[] = [
     recordNotes:
       "Vistra, Amazon and X-energy announced commercial agreements on 21 December 2026 to begin a feasibility determination for new reactors at Vistra's Beaver Valley site. Vistra and X-energy would develop the plant under a joint development agreement and Amazon would fund development through an agreement with Vistra. If the project is found feasible, Amazon would sign a long-term agreement to buy the new plant's power. The 12 units and 960 MW are targets, not a committed configuration, and the release does not say whether the figure is gross or net. No operation date, licence application or final investment decision was announced. Amazon's separate 20-year power purchase agreement covers the output of the two existing large reactors at the site, not the proposed plant.",
     featured: false,
-    provenance: { sources: [ref(S.beaverVistra)], lastVerified: REVIEW_DATE, confidence: "high", origin: "atlas" },
+    provenance: { sources: [ref(S.beaverVistra), ref(S.beaverWnn)], lastVerified: REVIEW_DATE, confidence: "high", origin: "atlas" },
   } as Project,
 ];
 
@@ -150,7 +151,7 @@ const dev = (slug: string, projectSlug: string, date: string, eventType: string,
 
 const newDevelopments: Development[] = [
   dev("beaver-valley-agreements-20261221", "beaver-valley-xe-100", "2026-12-21", "contract", "Vistra, Amazon and X-energy agree to study a 12-unit Xe-100 plant at Beaver Valley",
-    "The companies announced agreements to begin a feasibility determination for 960 MW of new nuclear capacity in Shippingport, Pennsylvania. Amazon would fund development. No final investment decision or operation date was announced.", [S.beaverVistra]),
+    "The companies announced agreements to begin a feasibility determination for 960 MW of new nuclear capacity in Shippingport, Pennsylvania. Amazon would fund development. No final investment decision or operation date was announced.", [S.beaverVistra, S.beaverWnn]),
   dev("marvel-first-criticality-20261217", "inl-marvel", "2026-12-17", "first_criticality", "MARVEL microreactor reaches zero-power criticality at Idaho National Laboratory",
     "DOE says MARVEL reached zero-power criticality on 17 December 2026, without coolant in the reactor. Further startup tests and commissioning of the cooling and power conversion systems follow.", [S.marvelDoe, S.marvelWnn]),
   dev("kaleidos-first-criticality-20261216", "radiant-kaleidos-inl", "2026-12-16", "first_criticality", "Radiant's Kaleidos microreactor reaches first criticality at DOME",
