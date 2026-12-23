@@ -29,6 +29,9 @@ export const metadata: Metadata = {
 /** Applies saved theme (or OS preference) before first paint — no flash. */
 const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`;
 
+/** Cloudflare Web Analytics: cookieless visitor counts, visible only in the owner's Cloudflare account. The token is a public site id. */
+const CF_BEACON = JSON.stringify({ token: "5d6d58cc634a4e75ab46b2301eab18c9" });
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -44,6 +47,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        {process.env.NODE_ENV === "production" && (
+          // eslint-disable-next-line @next/next/no-sync-scripts -- module scripts are deferred
+          <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={CF_BEACON} />
+        )}
       </body>
     </html>
   );

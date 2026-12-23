@@ -40,6 +40,7 @@ walk(JSON.parse(readFileSync("src/data/design-images.json", "utf8")), "design-im
 walk(JSON.parse(readFileSync("src/data/news/wnn-archive.json", "utf8")), "news");
 
 /* 3–4. export */
+const ANALYTICS = "https://static.cloudflareinsights.com/beacon.min.js"; // the only outside script allowed
 let pages = 0;
 if (!existsSync("out")) errors.push("out/ is missing: run the build first");
 else {
@@ -57,7 +58,7 @@ else {
       continue;
     }
     const scriptSrc = /script-src ([^;]*)/.exec(csp)![1];
-    check(!/unsafe-|\*|https?:/.test(scriptSrc), `weak script-src: ${p}`);
+    check(!/unsafe-|\*|https?:/.test(scriptSrc.replace(ANALYTICS, "")), `weak script-src: ${p}`);
     for (const m of html.matchAll(/<script(?![^>]*\ssrc=)([^>]*)>([\s\S]*?)<\/script>/g))
       if (!m[1].includes("ld+json")) check(scriptSrc.includes(createHash("sha256").update(m[2]).digest("base64")), `inline script not covered by CSP: ${p}`);
     check(!/<[^>]+\son(?:click|load|error|mouseover|focus)=/i.test(html.replace(/<script[\s\S]*?<\/script>/g, "")), `inline event handler: ${p}`);

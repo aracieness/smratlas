@@ -10,11 +10,11 @@ const INLINE = /<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g;
 const policy = (hashes) =>
   [
     "default-src 'self'",
-    `script-src 'self' ${hashes.join(" ")}`,
+    `script-src 'self' https://static.cloudflareinsights.com/beacon.min.js ${hashes.join(" ")}`, // Cloudflare Web Analytics
     "style-src 'self' 'unsafe-inline'", // React and MapLibre set style attributes
     "img-src 'self' data: blob: https://www.world-nuclear-news.org",
     "font-src 'self'",
-    "connect-src 'self' https://formsubmit.co",
+    "connect-src 'self' https://formsubmit.co https://cloudflareinsights.com",
     "worker-src 'self' blob:",
     "object-src 'none'",
     "frame-src 'none'",

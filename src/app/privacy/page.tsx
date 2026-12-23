@@ -13,7 +13,8 @@ const SECTIONS = [
     items: [
       "Contact form: your name, email address, optional organisation, subject, message and the page address you sent it from. We use these only to read and answer your message.",
       "Email: anything you send to info@smratlas.com.",
-      "We do not have user accounts, advertising or visitor tracking.",
+      "Visit statistics: page address, referring site, browser, device type, country and page speed. We see totals only and do not identify or follow individual visitors.",
+      "We do not have user accounts or advertising.",
     ],
   },
   {
@@ -25,6 +26,7 @@ const SECTIONS = [
     items: [
       "GitHub Pages hosts the site. Like any web host, it receives your IP address and basic request details.",
       "FormSubmit (formsubmit.co) receives contact form messages and forwards them to our inbox.",
+      "Cloudflare Web Analytics counts visits without cookies. Cloudflare receives your IP address when the counter loads.",
       "World Nuclear News: news pictures load directly from its website, so it receives your IP address when they are shown.",
       "These services may process data outside your country.",
     ],
