@@ -2,7 +2,7 @@
   "source": "https://www.world-nuclear-news.org/rss",
   "publisher": "World Nuclear News",
   "policy": "Metadata only (title, link, date, section, image URL + credit). Summaries are original SMR Atlas text. Publisher full text is never stored.",
-  "updatedAt": "2026-12-22T19:26:49.978Z",
+  "updatedAt": "2026-12-23T01:27:48.746Z",
   "items": [
     {
       "id": "wnn-1y10o887p6",
@@ -129,7 +129,8 @@
         ],
         "companies": [
           "x-energy",
-          "amazon"
+          "amazon",
+          "vistra"
         ],
         "designs": [
           "xe-100"
