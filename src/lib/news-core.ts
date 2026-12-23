@@ -64,6 +64,16 @@ export function canonicalUrl(u: string) {
   }
 }
 
+/** True only for https links on the publisher's own site: feed content is untrusted and ends up in links and images. */
+export function isPublisherUrl(u: string) {
+  try {
+    const { protocol, hostname, username, port } = new URL(u);
+    return protocol === "https:" && !username && !port && /^(?:[a-z0-9-]+\.)?world-nuclear-news\.org$/.test(hostname);
+  } catch {
+    return false;
+  }
+}
+
 /** Stable short id from the canonical URL (FNV-1a, 52-bit, base36). */
 export function newsId(url: string) {
   let h1 = 0x811c9dc5, h2 = 0x01000193;
@@ -81,9 +91,9 @@ export function parseRss(xml: string): FeedItem[] {
     const x = m[1];
     const title = stripTags(field(x, "title"));
     const link = field(x, "link") || field(x, "guid");
-    if (!title || !/^https?:\/\//.test(link)) continue;
+    if (!title || !isPublisherUrl(canonicalUrl(link))) continue;
     const date = new Date(field(x, "pubDate") || field(x, "dc:date"));
-    const imageUrl = field(x, "wnn:articleImage");
+    const imageUrl = field(x, "wnn:articleImage").replace(/^http:/, "https:");
     // Keep only the credit holder ("(Image: X-energy)" → "X-energy"), not the publisher's caption.
     const citation = field(x, "wnn:articleImageCitation");
     const credit = (/\(\s*(?:Image|Photo|Picture)s?\s*:\s*([^)]+)\)/i.exec(citation)?.[1] ?? (citation.length <= 40 ? citation.replace(/^\(|\)$/g, "") : "")).trim();
@@ -94,7 +104,7 @@ export function parseRss(xml: string): FeedItem[] {
       description: stripTags(field(x, "description")),
       fullText: stripTags(field(x, "wnn:fullText") || field(x, "content:encoded")),
       section: stripTags(field(x, "wnn:section")) || undefined,
-      image: /^https?:\/\//.test(imageUrl) ? { url: imageUrl.replace(/^http:/, "https:"), ...(credit ? { credit } : {}) } : undefined,
+      image: isPublisherUrl(imageUrl) ? { url: imageUrl, ...(credit ? { credit } : {}) } : undefined,
     });
   }
   return items;

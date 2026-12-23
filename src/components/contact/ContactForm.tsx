@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { CheckCircle2, Loader2, Send, TriangleAlert } from "lucide-react";
 
 const TO = "info@smratlas.com";
@@ -79,15 +80,15 @@ export function ContactForm() {
       <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       <label className="text-sm font-medium">
         Name
-        <input name="name" required autoComplete="name" className={field} placeholder="Your name" />
+        <input name="name" required maxLength={120} autoComplete="name" className={field} placeholder="Your name" />
       </label>
       <label className="text-sm font-medium">
         Email
-        <input name="email" type="email" required autoComplete="email" className={field} placeholder="you@example.com" />
+        <input name="email" type="email" required maxLength={254} autoComplete="email" className={field} placeholder="you@example.com" />
       </label>
       <label className="text-sm font-medium">
         Organisation <span className="font-normal text-muted">(optional)</span>
-        <input name="org" autoComplete="organization" className={field} placeholder="Company, university, media…" />
+        <input name="org" maxLength={200} autoComplete="organization" className={field} placeholder="Company, university, media…" />
       </label>
       <label className="text-sm font-medium">
         Subject
@@ -113,7 +114,7 @@ export function ContactForm() {
             <a href={mailto} className="link">Send it by email instead</a> or write to {TO}.
           </p>
         ) : (
-          <p className="text-xs text-muted">Your message goes straight to our inbox. We only use your details to reply.</p>
+          <p className="text-xs text-muted">We only use your details to reply. The form is delivered by FormSubmit; see our{" "}<Link href="/privacy" className="link">privacy notice</Link>.</p>
         )}
       </div>
     </form>

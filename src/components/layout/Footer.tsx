@@ -6,7 +6,7 @@ import { LINKEDIN_URL, LinkedInIcon } from "./LinkedIn";
 const COLUMNS = [
   { title: "Explore", links: [["/projects", "Projects"], ["/map", "Interactive map"], ["/designs", "Reactor designs"], ["/reactor-types", "Reactor types"], ["/companies", "Companies"], ["/history", "History"]] },
   { title: "Context", links: [["/countries", "Countries"], ["/policy", "Policy & regulation"], ["/licensing", "Licensing tracker"], ["/agreements", "Agreements & programmes"], ["/updates", "Updates"], ["/news", "News"]] },
-  { title: "About", links: [["/sources", "Sources & documents"], ["/contact", "Contact"], ["/rss.xml", "RSS feed"]] },
+  { title: "About", links: [["/sources", "Sources & documents"], ["/contact", "Contact"], ["/privacy", "Privacy"], ["/rss.xml", "RSS feed"]] },
 ] as const;
 
 export function Footer() {

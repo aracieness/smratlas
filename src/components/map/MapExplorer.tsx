@@ -70,6 +70,9 @@ function toGeoJSON(rows: ProjectRow[]): GeoJSON.FeatureCollection<GeoJSON.Point>
   };
 }
 
+/** The map popup takes an HTML string, so every record value must be escaped. */
+const esc = (v: unknown) => String(v ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
 export function MapExplorer({ rows, facets }: { rows: ProjectRow[]; facets: Facets }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -172,9 +175,9 @@ export function MapExplorer({ rows, facets }: { rows: ProjectRow[]; facets: Face
       popup
         .setLngLat([r.lng, r.lat])
         .setHTML(
-          `<div class="text-[11px] font-medium" style="color:var(--muted)"><span style="display:inline-block;width:8px;height:8px;border-radius:9999px;background:${r.stageColor};margin-right:6px"></span>${r.stageLabel} · ${r.countryName}</div>` +
-            `<div style="font-weight:600;font-size:13px;margin-top:2px">${r.name.replace(/</g, "&lt;")}</div>` +
-            `<div style="font-size:11px;color:var(--muted);margin-top:3px">${r.designName} · <b style="color:var(--foreground)">${r.capacityMWe != null ? `${r.capacityMWe.toLocaleString("en-US")} MWe` : "Capacity not recorded"}</b></div>`,
+          `<div class="text-[11px] font-medium" style="color:var(--muted)"><span style="display:inline-block;width:8px;height:8px;border-radius:9999px;background:${esc(r.stageColor)};margin-right:6px"></span>${esc(r.stageLabel)} · ${esc(r.countryName)}</div>` +
+            `<div style="font-weight:600;font-size:13px;margin-top:2px">${esc(r.name)}</div>` +
+            `<div style="font-size:11px;color:var(--muted);margin-top:3px">${esc(r.designName)} · <b style="color:var(--foreground)">${r.capacityMWe != null ? `${r.capacityMWe.toLocaleString("en-US")} MWe` : "Capacity not recorded"}</b></div>`,
         )
         .addTo(map);
     });
