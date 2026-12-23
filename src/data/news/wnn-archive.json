@@ -2,8 +2,46 @@
   "source": "https://www.world-nuclear-news.org/rss",
   "publisher": "World Nuclear News",
   "policy": "Metadata only (title, link, date, section, image URL + credit). Summaries are original SMR Atlas text. Publisher full text is never stored.",
-  "updatedAt": "2026-12-23T01:27:48.746Z",
+  "updatedAt": "2026-12-23T10:20:13.320Z",
   "items": [
+    {
+      "id": "wnn-aey3df373",
+      "title": "BWXT to 'nearly quadruple' TRISO capacity at Virginia plant",
+      "url": "https://www.world-nuclear-news.org/articles/bwxt-to-quadruple-triso-capacity-at-virginia-plant",
+      "publisher": "World Nuclear News",
+      "publishedAt": "2026-12-23T11:31:33.000Z",
+      "section": "Uranium & Fuel",
+      "image": {
+        "url": "https://www.world-nuclear-news.org/images/articles/BWXTTRISOCOMPACTS(BWXT)_94731.jpg",
+        "credit": "BWXT"
+      },
+      "summary": "World Nuclear News report: fuel and supply chain news involving the Project Pele microreactor (BWXT HTGR) design, the Antares Mark-0 design and BWX Technologies. Open the original article for the full story.",
+      "summaryMethod": "template",
+      "tags": {
+        "countries": [],
+        "companies": [
+          "bwx-technologies"
+        ],
+        "designs": [
+          "project-pele-microreactor",
+          "mark-0"
+        ],
+        "projects": [],
+        "topics": [
+          "fuel",
+          "supply chain",
+          "policy",
+          "financing"
+        ]
+      },
+      "matched": [
+        "microreactor",
+        "Project Pele microreactor",
+        "Antares Mark-0",
+        "BWX Technologies"
+      ],
+      "firstSeen": "2026-12-23T10:20:13.320Z"
+    },
     {
       "id": "wnn-1y10o887p6",
       "title": "Nukem and UzAtom form joint venture",
