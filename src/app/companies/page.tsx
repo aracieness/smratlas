@@ -7,7 +7,7 @@ import { OrgAvatar, OWNERSHIP_LABEL } from "@/components/ui/shared";
 import type { Company } from "@/types/smr";
 
 export const metadata: Metadata = {
-  title: "SMR Companies — Vendors, Utilities & Developers",
+  title: { absolute: "Small Modular Reactor Companies: SMR Vendors & Utilities" },
   description:
     "Directory of small modular reactor technology vendors, utilities, owners and government agencies, with their designs and projects worldwide.",
   alternates: { canonical: "/companies" },
@@ -40,8 +40,8 @@ export default function CompaniesPage() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <PageHeader
         kicker="Directory"
-        title="Companies & organizations"
-        description={`${all.length} vendors, utilities and agencies linked to tracked SMR projects and designs.`}
+        title="Small modular reactor companies"
+        description={`${all.length} companies and organizations behind small modular reactors: technology vendors, utilities, investors and agencies, with their designs and projects.`}
         updated={DATASET_LAST_UPDATED}
         actions={
           <nav aria-label="Jump to group" className="flex flex-wrap gap-1.5">

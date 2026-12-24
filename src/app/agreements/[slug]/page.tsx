@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { clip, pageTitle } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCompany, getCountryByCode, getDesign, getProgramme, getProgrammes, getProject } from "@/lib/data";
@@ -18,8 +19,8 @@ export async function generateMetadata({ params }: PageProps<"/agreements/[slug]
   const g = getProgramme(slug);
   if (!g) return {};
   return {
-    title: `${g.name} — ${programmeTypeLabel(g.programmeType)}`,
-    description: g.summary.slice(0, 300),
+    title: pageTitle(g.name),
+    description: clip(g.summary),
     alternates: { canonical: `/agreements/${slug}` },
   };
 }

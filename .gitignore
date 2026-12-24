@@ -54,3 +54,6 @@ next-env.d.ts
 
 # raw upstream snapshots: local only, never published
 /data-sources/
+
+# Local promotion plan and drafts
+/promotion/

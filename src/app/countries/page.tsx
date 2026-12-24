@@ -7,7 +7,7 @@ import { StageBar } from "@/components/ui/shared";
 import { CountryChoropleth } from "@/components/countries/CountryMaps";
 
 export const metadata: Metadata = {
-  title: "SMR Programs by Country",
+  title: "SMRs by Country: Projects and National Policy",
   description:
     "Small modular reactor activity by country: projects by stage, capacity, regulators and national SMR policy for Canada, the United States, China, the UK, Russia, Argentina and more.",
   alternates: { canonical: "/countries" },

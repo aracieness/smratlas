@@ -10,7 +10,7 @@ import { StageBar } from "@/components/ui/shared";
 import { FilterableList, type ListItem } from "@/components/ui/FilterableList";
 
 export const metadata: Metadata = {
-  title: "SMR Policy & Regulation — Laws, Rules, Funding and Regulators",
+  title: "SMR Policy and Regulation by Country",
   description:
     "Laws, rules, executive orders, funding programmes and regulatory guidance relevant to small modular reactors, plus national regulators and licensing activity by country.",
   alternates: { canonical: "/policy" },

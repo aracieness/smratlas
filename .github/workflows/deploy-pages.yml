@@ -52,3 +52,18 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+
+  # Tells Bing, Yandex and other IndexNow search engines about new content.
+  # Skipped after news syncs, which change little. The key is public by design (public/6a6e7e252c633caeaac0311e217bf966.txt).
+  indexnow:
+    needs: deploy
+    if: github.event_name != 'workflow_run'
+    runs-on: ubuntu-latest
+    permissions: {}
+    continue-on-error: true
+    steps:
+      - run: |
+          curl -sSf https://smratlas.com/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' |
+            jq -Rn '{host: "smratlas.com", key: "6a6e7e252c633caeaac0311e217bf966", urlList: [inputs]}' > body.json
+          jq '.urlList | length' body.json
+          curl -sS -o /dev/null -w 'IndexNow: HTTP %{http_code}\n' --fail-with-body -H 'Content-Type: application/json; charset=utf-8' --data @body.json https://api.indexnow.org/indexnow

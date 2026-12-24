@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { clip, pageTitle } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCountryByCode, getPolicies, getPolicy } from "@/lib/data";
@@ -16,8 +17,8 @@ export async function generateMetadata({ params }: PageProps<"/policy/[slug]">):
   const p = getPolicy(slug);
   if (!p) return {};
   return {
-    title: `${p.name} — ${instrumentLabel(p.instrumentType)}`,
-    description: p.summary.slice(0, 300),
+    title: pageTitle(p.name),
+    description: clip(p.summary),
     alternates: { canonical: `/policy/${slug}` },
   };
 }

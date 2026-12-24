@@ -7,7 +7,7 @@ import { formatDate } from "@/lib/rows-core";
 import { PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
-  title: "SMR History — Project Developments Year by Year",
+  title: "SMR History: Project Milestones Year by Year",
   description:
     "A dated, sourced history of small modular reactor projects: announcements, contracts, regulatory steps, construction starts, first criticality, grid connection and cancellations, year by year.",
   alternates: { canonical: "/history" },

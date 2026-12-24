@@ -19,11 +19,11 @@ export const metadata: Metadata = {
   verification: { google: "I54K2uxrZRvERLESgEwc3N5ObRBtEZHghBIgjrgMejo" },
   alternates: { types: { "application/rss+xml": [{ url: "/rss.xml", title: "SMR Atlas — Updates" }] } },
   title: {
-    default: "SMR Atlas — Global Small Modular Reactor Intelligence",
+    default: "SMR Atlas: Small Modular Reactor Tracker, Map and Database",
     template: "%s · SMR Atlas",
   },
   description:
-    "Track every small modular reactor project worldwide: interactive map, project database, reactor designs, companies and policy — sourced from IAEA, NRC and national regulators.",
+    "Track small modular reactor projects worldwide: interactive map, project database, reactor designs, companies and policy, with sources from the IAEA, NRC and regulators.",
 };
 
 /** Applies saved theme (or OS preference) before first paint — no flash. */

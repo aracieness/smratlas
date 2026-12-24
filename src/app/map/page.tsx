@@ -4,7 +4,7 @@ import { getFacets, getProjectRows } from "@/lib/rows";
 import { MapExplorer } from "@/components/map/MapExplorer";
 
 export const metadata: Metadata = {
-  title: "Interactive Global SMR Map",
+  title: "SMR Map: Small Modular Reactors Worldwide",
   description:
     "Explore every small modular reactor project on an interactive world map. Filter by stage, country, reactor type, coolant and developer.",
   alternates: { canonical: "/map" },

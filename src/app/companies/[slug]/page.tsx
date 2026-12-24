@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { RelatedNews } from "@/components/news/RelatedNews";
+import { breadcrumbLd, clip, pageTitle } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, ExternalLink, FileCheck2 } from "lucide-react";
@@ -30,10 +32,11 @@ export async function generateMetadata({ params }: PageProps<"/companies/[slug]"
   const c = getCompany(slug);
   if (!c) return {};
   const designs = getDesignsByCompany(slug);
-  const title = `${c.name}${designs.length ? ` — ${designs.map((d) => d.name).join(", ")}` : ""} SMR profile`;
+  const lead = designs.slice(0, 2).map((d) => d.name).join(", ");
+  const title = `${c.name}: ${lead ? `${lead} and SMR projects` : "SMR projects and role"}`;
   return {
-    title,
-    description: `${c.summary} Projects, designs and updates for ${c.shortName ?? c.name}.`.slice(0, 300),
+    title: pageTitle(title),
+    description: clip(`${c.summary} Projects, designs and updates for ${c.shortName ?? c.name}.`),
     alternates: { canonical: `/companies/${c.slug}` },
     openGraph: { title, description: c.summary, url: `/companies/${c.slug}`, images: ["/opengraph-image"] },
   };
@@ -51,8 +54,18 @@ export default async function CompanyPage({ params }: PageProps<"/companies/[slu
   const roleIn = (projectSlug: string) =>
     projects.find((p) => p.slug === projectSlug)?.companies.filter((x) => x.companySlug === slug).map((x) => roleLabel(x.role));
 
+  const org = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: c.name,
+    ...(c.website ? { url: c.website } : {}),
+    description: c.summary,
+  };
+
   return (
     <article>
+      <JsonLd data={breadcrumbLd([{ href: "/companies", label: "Companies" }, { href: `/companies/${c.slug}`, label: c.name }])} />
+      <JsonLd data={org} />
       <header className="border-b border-border bg-[linear-gradient(180deg,color-mix(in_srgb,var(--brand-indigo)_9%,transparent),transparent_85%)]">
         <div className="mx-auto max-w-7xl px-4 pt-8 pb-10 sm:px-6">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-xs text-muted">

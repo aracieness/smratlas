@@ -9,7 +9,7 @@ import { FamilyGlyph, FAMILY_COLOR } from "@/components/ui/FamilyGlyph";
 import { PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
-  title: "SMR Reactor Types Explained — iPWR, BWR, HTGR, SFR, LFR, MSR, FHR, Heat-pipe",
+  title: "SMR Reactor Types Explained: PWR, HTGR, SFR, MSR",
   description:
     "How the main small modular reactor technologies differ — coolant, neutron spectrum, fuel and output — with the number of designs and projects tracked for each.",
   alternates: { canonical: "/reactor-types" },

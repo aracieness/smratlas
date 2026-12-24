@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
+import { breadcrumbLd } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
 
 /** Shared header + two-column body for imported record detail pages (agreements, policies). */
 export function RecordShell({
@@ -22,6 +24,7 @@ export function RecordShell({
 }) {
   return (
     <article>
+      <JsonLd data={breadcrumbLd([crumbs[0], { href: crumbs[crumbs.length - 1].href, label: title }])} />
       <header className="border-b border-border" style={{ backgroundImage: `linear-gradient(180deg, color-mix(in srgb, ${color} 11%, transparent), transparent 85%)` }}>
         <div className="mx-auto max-w-7xl px-4 pt-8 pb-10 sm:px-6">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-xs text-muted">

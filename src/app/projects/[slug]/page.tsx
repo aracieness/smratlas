@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { RelatedNews } from "@/components/news/RelatedNews";
+import { clip, pageTitle } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, ExternalLink, Info } from "lucide-react";
@@ -27,8 +28,8 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   const title = `${p.name} — ${design ? `${design.name} ` : ""}${p.designClass === "microreactor" ? "microreactor" : "SMR"} project in ${country?.name ?? p.countryCode}`;
   const description = `${STAGES[p.stage].label}${design ? ` · ${design.name}` : ""}${p.capacityMWe != null ? ` · ${formatMWe(p.capacityMWe)}` : ""} · ${[p.site, p.region, country?.name].filter(Boolean).join(", ")}. ${p.summary}`;
   return {
-    title,
-    description: description.slice(0, 300),
+    title: pageTitle(title),
+    description: clip(description),
     alternates: { canonical: `/projects/${p.slug}` },
     openGraph: { title, description, type: "article", url: `/projects/${p.slug}` },
   };

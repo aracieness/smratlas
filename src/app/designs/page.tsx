@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { DATASET_LAST_UPDATED, FAMILIES, STAGES } from "@/data";
@@ -9,7 +10,7 @@ import { DesignGrid, DesignGridStatic, type DesignCard } from "@/components/desi
 import { getDesignCover, imageSrc } from "@/lib/images";
 
 export const metadata: Metadata = {
-  title: "SMR Designs & Reactor Types — Vessels to Scale",
+  title: "SMR Designs: Full List with Output and Vendors",
   description:
     "Compare small modular reactor designs by family (iPWR, BWR, HTGR, SFR, LFR, FHR, heat-pipe): output, coolant, vendors, projects, and reactor vessels drawn to scale.",
   alternates: { canonical: "/designs" },
@@ -58,9 +59,10 @@ export default function DesignsPage() {
     <div className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:px-6">
       <PageHeader
         kicker="Technology"
-        title="Designs & reactor types"
+        title="SMR designs and reactor types"
         description={`${designs.length} SMR and microreactor designs across ${new Set(designs.map((d) => d.family)).size} reactor families — from integral PWRs to heat-pipe microreactors. Search, filter by family, and open any design for specs, licensing and projects.`}
         updated={DATASET_LAST_UPDATED}
+        actions={<Link href="/compare-smr-designs" className="btn btn-secondary">Compare leading designs</Link>}
       />
 
       <section aria-labelledby="vts-h">

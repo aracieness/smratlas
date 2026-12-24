@@ -7,7 +7,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { UpdatesTimeline, UpdatesTimelineStatic } from "@/components/updates/UpdatesTimeline";
 
 export const metadata: Metadata = {
-  title: "SMR Updates — Licensing, Construction, Policy, Agreements",
+  title: "SMR Updates: Licensing, Construction and Policy",
   description:
     "Dated, sourced updates on small modular reactor projects worldwide: regulatory decisions, construction milestones, policy, financing and cancellations.",
   alternates: { canonical: "/updates", types: { "application/rss+xml": "/rss.xml" } },

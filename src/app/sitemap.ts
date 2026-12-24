@@ -19,6 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/projects", 0.9, "daily"),
     page("/map", 0.8),
     page("/designs", 0.8),
+    page("/smr-status", 0.9),
+    page("/compare-smr-designs", 0.8),
     page("/companies", 0.7),
     page("/countries", 0.7),
     page("/policy", 0.6, "monthly"),

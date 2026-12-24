@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LINKEDIN_URL } from "@/components/layout/LinkedIn";
 import Link from "next/link";
 import { ArrowRight, Map as MapIcon } from "lucide-react";
 import { DATASET_LAST_UPDATED, FAMILIES, KPI_GROUPS } from "@/data";
@@ -49,7 +50,7 @@ export default function Home() {
       "Global intelligence on small modular reactor projects, designs, developers and policy, compiled from IAEA ARIS/PRIS, national regulators and official publications.",
     url: "https://smratlas.com",
     dateModified: DATASET_LAST_UPDATED,
-    publisher: { "@type": "Organization", name: "SMR Atlas", url: "https://smratlas.com", email: "info@smratlas.com" },
+    publisher: { "@type": "Organization", name: "SMR Atlas", url: "https://smratlas.com", email: "info@smratlas.com", sameAs: [LINKEDIN_URL] },
     keywords: ["small modular reactor", "SMR", "nuclear energy", "advanced reactors", "IAEA", "NRC"],
   };
 
@@ -90,6 +91,9 @@ export default function Home() {
                 <ArrowRight className="size-4" aria-hidden />
               </Link>
             </div>
+            <p className="mt-5 text-sm text-muted">
+              Quick answers: <Link href="/smr-status" className="link">which SMRs are running or being built</Link> · <Link href="/compare-smr-designs" className="link">leading designs compared</Link>
+            </p>
           </div>
 
           {/* Live counter panel */}

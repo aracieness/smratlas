@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { RelatedNews } from "@/components/news/RelatedNews";
+import { breadcrumbLd, clip, inCountry, pageTitle } from "@/lib/seo";
+import { JsonLd } from "@/components/ui/JsonLd";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, ExternalLink, Landmark } from "lucide-react";
@@ -18,11 +20,12 @@ export async function generateMetadata({ params }: PageProps<"/countries/[slug]"
   const { slug } = await params;
   const s = getCountrySummaries().find((x) => x.country.slug === slug);
   if (!s) return {};
-  const title = `Small Modular Reactors in ${s.country.name}: ${s.projects.length} projects`;
-  const description = `${s.country.name} SMR overview: ${s.projects.length} tracked projects (${s.activeMWe.toLocaleString("en-US")} MWe recorded in the pipeline)${s.country.regulator ? `, regulator ${s.country.regulator.acronym}` : ""}, licensing actions, agreements and national policy. ${s.country.policySummary ?? ""}`;
+  const n = s.projects.length;
+  const title = `SMRs in ${inCountry(s.country)}: ${n ? `${n} small modular reactor project${n === 1 ? "" : "s"}` : "small modular reactor policy and plans"}`;
+  const description = `${n ? `${n} small modular reactor project${n === 1 ? "" : "s"}` : "Small modular reactor plans"} in ${inCountry(s.country)}: sites, reactor designs, stage and dates, plus licensing, agreements and national policy.`;
   return {
-    title,
-    description: description.slice(0, 300),
+    title: pageTitle(title),
+    description: clip(description),
     alternates: { canonical: `/countries/${slug}` },
     openGraph: { title, description, url: `/countries/${slug}`, images: ["/opengraph-image"] },
   };
@@ -40,6 +43,7 @@ export default async function CountryPage({ params }: PageProps<"/countries/[slu
 
   return (
     <article>
+      <JsonLd data={breadcrumbLd([{ href: "/countries", label: "Countries" }, { href: `/countries/${country.slug}`, label: country.name }])} />
       <header className="border-b border-border bg-[linear-gradient(180deg,color-mix(in_srgb,var(--brand-teal)_9%,transparent),transparent_85%)]">
         <div className="mx-auto max-w-7xl px-4 pt-8 pb-10 sm:px-6">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-xs text-muted">
@@ -50,7 +54,7 @@ export default async function CountryPage({ params }: PageProps<"/countries/[slu
           <div className="mt-5 flex items-center gap-4">
             <span className="grid size-14 place-items-center rounded-xl bg-surface font-mono text-lg font-bold ring-1 ring-border">{country.code}</span>
             <div>
-              <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{country.name}</h1>
+              <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl"><span className="sr-only">Small modular reactors in </span>{country.name}</h1>
               <p className="text-muted">{country.region}</p>
             </div>
           </div>

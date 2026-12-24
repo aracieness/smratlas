@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { FilterableList, type ListItem } from "@/components/ui/FilterableList";
 
 export const metadata: Metadata = {
-  title: "SMR Licensing Tracker — Design Reviews, Permits and Licences",
+  title: "SMR Licensing Tracker: Reviews and Permits",
   description:
     "Every recorded SMR regulatory action: vendor design reviews, generic design assessments, design certifications, site and construction permits and operating licences, with status, dates, dockets and sources.",
   alternates: { canonical: "/licensing" },

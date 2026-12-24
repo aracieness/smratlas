@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { FilterableList, type ListItem } from "@/components/ui/FilterableList";
 
 export const metadata: Metadata = {
-  title: "SMR Agreements & Programmes — MoUs, Studies, National Plans",
+  title: "SMR Agreements: MoUs, Studies and National Plans",
   description:
     "Cooperation agreements, MoUs, feasibility and siting studies, customer and fleet agreements, government programmes and national plans for small modular reactors, each with its sources.",
   alternates: { canonical: "/agreements" },

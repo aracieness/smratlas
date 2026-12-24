@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { RelatedNews } from "@/components/news/RelatedNews";
 import { DesignGallery } from "@/components/designs/DesignGallery";
 import { getDesignImages } from "@/lib/images";
+import { clip, pageTitle } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, ExternalLink, FileCheck2, Ruler } from "lucide-react";
@@ -49,8 +50,8 @@ export async function generateMetadata({ params }: PageProps<"/designs/[slug]">)
   const title = `${d.name} — ${d.moduleMWe != null ? `${d.moduleMWe} MWe ` : ""}${fam.label} ${d.designClass === "microreactor" ? "microreactor" : "SMR"} design`;
   const description = `${d.summary} Specs, licensing, vendors and ${getProjectsByDesign(slug).length} tracked projects.`;
   return {
-    title,
-    description: description.slice(0, 300),
+    title: pageTitle(title),
+    description: clip(description),
     alternates: { canonical: `/designs/${slug}` },
     openGraph: { title, description, url: `/designs/${slug}` },
   };
