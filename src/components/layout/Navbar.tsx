@@ -24,7 +24,7 @@ export function Navbar() {
             className="hidden items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-sm text-muted transition-colors hover:border-brand-teal md:flex"
           >
             <Search className="size-4" aria-hidden />
-            Search projects…
+            Search<span className="xl:sr-only"> projects…</span>
           </Link>
           <a
             href="mailto:info@smratlas.com"

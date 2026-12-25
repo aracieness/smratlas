@@ -2,21 +2,21 @@
  * Atlas revisions: hand-checked changes applied on top of the generated dataset.
  *
  * Keep them here, not in ./generated, so a re-import never overwrites them.
- * Every changed fact cites a source opened on REVIEW_DATE. When a re-import
+ * Every changed fact cites a source opened on the date in its "accessed" field. When a re-import
  * already contains a change, delete its entry.
  */
 import type { Company, Design, Development, Programme, Project, SourceRecord, SourceRef } from "@/types/smr";
 
 /** Date of this review; also the site's "Last updated" date. */
-export const REVIEW_DATE = "2026-12-23";
+export const REVIEW_DATE = "2026-12-25";
 
-const src = (id: string, title: string, url: string, publisher: string, date: string, sourceClass: string): SourceRecord => ({
+const src = (id: string, title: string, url: string, publisher: string, date: string, sourceClass: string, accessed = "2026-12-23"): SourceRecord => ({
   id: `src-atlas-${id}`,
   title,
   url,
   publisher,
   sourceClass,
-  accessed: REVIEW_DATE,
+  accessed,
   date: { date, precision: "day" },
 });
 
@@ -39,10 +39,20 @@ const S = {
   kazakhQaz: src("kazinform-kazatomprom-kairos-20261215", "Kazatomprom signs uranium supply agreement with Kairos Power", "https://qazinform.com/news/kazatomprom-signs-uranium-supply-agreement-with-kairos-power-feb335", "Kazinform", "2026-12-15", "reputable_press"),
   uzatomAns: src("ans-g20-nuclear-agreements-20261218", "G20 provides setting for new nuclear agreements", "https://www.ans.org/news/2026-12-18/article-8678/g20-provides-setting-for-new-nuclear-agreements/", "American Nuclear Society", "2026-12-18", "reputable_press"),
   peabWnn: src("wnn-peab-sealer-20261222", "Peab to help develop SEALER reactor buildings", "https://www.world-nuclear-news.org/articles/peab-to-help-develop-sealer-reactor-buildings", "World Nuclear News", "2026-12-22", "reputable_press"),
+  // Opened 25 December 2026.
+  rppAns: src("ans-rpp-status-20261223", "Status check: Where are the RPP reactors today?", "https://www.ans.org/news/2026-12-23/article-8696/status-check-where-are-the-rpp-reactors-today/", "American Nuclear Society", "2026-12-23", "reputable_press", "2026-12-25"),
+  valarPower: src("power-valar-unrestricted-20261217", "Valar Atomics Secures DOE Clearance for Unrestricted Reactor Operations, Demonstrates Nuclear-Powered AI", "https://www.powermag.com/valar-atomics-secures-doe-clearance-for-unrestricted-reactor-operations-demonstrates-nuclear-powered-ai/", "POWER", "2026-12-17", "reputable_press", "2026-12-25"),
+  hermesWnn: src("wnn-kairos-omterra-20261223", "Kairos 'reserves' Omterra turbine production capacity", "https://www.world-nuclear-news.org/articles/kairos-reserves-omterra-turbine-production-capacity", "World Nuclear News", "2026-12-23", "reputable_press", "2026-12-25"),
+  nukemWnn: src("wnn-nukem-uzatom-20261222", "Nukem and UzAtom form joint venture", "https://www.world-nuclear-news.org/articles/nukem-and-uzatom-form-joint-venture", "World Nuclear News", "2026-12-22", "reputable_press", "2026-12-25"),
+  bwxtWnn: src("wnn-bwxt-triso-20261223", "BWXT to 'nearly quadruple' TRISO capacity at Virginia plant", "https://www.world-nuclear-news.org/articles/bwxt-to-quadruple-triso-capacity-at-virginia-plant", "World Nuclear News", "2026-12-23", "reputable_press", "2026-12-25"),
+  okloAns: src("ans-oklo-lightbridge-20261221", "Oklo and Lightbridge expand MOU to cover fuel recycling, testing", "https://www.ans.org/news/2026-12-21/article-8680/oklo-and-lightbridge-expand-mou-to-cover-fuel-recycling-testing/", "American Nuclear Society", "2026-12-21", "reputable_press", "2026-12-25"),
 };
 export const revisionSources: SourceRecord[] = Object.values(S);
 
 const ref = ({ date, ...s }: SourceRecord): SourceRef => ({ ...s, date: date?.date });
+
+/** A record is as fresh as the newest source behind its change. */
+const checkedOn = (sources: SourceRecord[]) => sources.map((s) => s.accessed ?? "2026-12-23").sort().at(-1)!;
 
 type Patch<T> = Partial<Omit<T, "slug" | "provenance">> & { sources?: SourceRecord[]; /** Added to the end of the existing notes. */ addNotes?: string };
 
@@ -87,6 +97,8 @@ const projectPatches: Record<string, Patch<Project>> = {
     sources: [S.atuchaWnn, S.atuchaPerfil],
   },
   "long-mott-xe-100": {
+    summary:
+      "Four Xe-100 modules planned to supply electricity and industrial steam at Dow's Seadrift site in Texas. The NRC issued the construction permit on 9 November 2026; Dow has not yet committed to build.",
     addNotes:
       "On 9 December 2026 Texas selected Dow for a grant of up to $116 million for Long Mott from its Advanced Nuclear Development Fund. It reimburses qualifying costs under a grant agreement and is not an investment decision. POWER reports that Dow has not committed to build and expects a preliminary investment decision in 2027.",
     sources: [S.texasPower, S.texasWnn],
@@ -95,6 +107,41 @@ const projectPatches: Record<string, Patch<Project>> = {
     addNotes:
       "On 9 December 2026 Texas selected Blue Energy for a grant of up to $110 million for this project from its Advanced Nuclear Development Fund. It reimburses qualifying costs under a grant agreement and is not a permit or an investment decision.",
     sources: [S.texasPower, S.texasWnn],
+  },
+  "nuscale-doicesti": {
+    summary:
+      "Six-module, 462 MWe plant planned by RoPower Nuclear at a former coal site in Romania. On 9 December 2026 Nuclearelectrica said NuScale had not met essential conditions and that it would compare other US SMR designs; no replacement has been chosen.",
+  },
+  "valar-ward-250": {
+    summary:
+      "Helium-cooled research reactor at the Utah San Rafael Energy Lab in Emery County. It went critical on 18 June 2026 and produced its first electricity on 1 July. In December DOE cleared it to operate without restriction within its approved safety basis.",
+    addNotes:
+      "On 17 December 2026 Valar said DOE had authorised Ward 250 to operate without restriction within its approved safety basis, after its power tests. POWER reports that the published safety agreement caps continuous output at 100 kW thermal, with up to 250 kW for one hour, and that Valar has not said which limits the new authorisation lifts. It is a DOE authorisation for a research reactor, not an NRC commercial operating licence.",
+    sources: [S.valarPower, S.rppAns],
+  },
+  "antares-mark-0-inl": {
+    summary:
+      "Zero-power test reactor at Idaho National Laboratory, first critical on 4 June 2026. Its test campaign has finished: the reactor was defuelled in October and November and its vessel shipped to Antares in California.",
+    addNotes:
+      "The American Nuclear Society reported on 23 December 2026 that the low-power test campaign ended in mid-August, that Mark-0 was then defuelled and taken apart, and that Antares is rebuilding it as a non-nuclear test stand. The company's next reactor is Mark-1.",
+    sources: [S.rppAns],
+  },
+  "aalo-x-inl": {
+    addNotes:
+      "The American Nuclear Society reported on 23 December 2026 that Aalo's Critical Test Reactor, which went critical on 4 July, is shut down in a temporary layup with its fuel in place. It describes Aalo-X as a separate powered demonstration reactor, and says start-ups of Aalo-X and a non-nuclear test loop are planned for 2027 and 2028.",
+    sources: [S.rppAns],
+  },
+  "deployable-energy-unity-inl": {
+    addNotes:
+      "The American Nuclear Society reported on 23 December 2026 that Unity is next in line for testing in INL's DOME facility. It is not clear whether that will be the same unit that went critical in June.",
+    sources: [S.rppAns],
+  },
+  "kairos-hermes-2": {
+    summary:
+      "Kairos Power's demonstration plant at Oak Ridge, Tennessee, under construction since April 2026. It is planned to supply up to 50 MW to the TVA grid under Kairos's agreement with Google.",
+    addNotes:
+      "In December 2026 Kairos reserved manufacturing slots at Omterra, formerly Siemens Energy, for the plant's steam turbine and generator. Omterra can start early engineering while the two companies negotiate a final supply agreement.",
+    sources: [S.hermesWnn],
   },
   "last-energy-caldwell": {
     addNotes: "On 9 December 2026 Texas selected Last Energy for a grant of up to $7.9 million for pre-construction work at this site, paid as reimbursement under a grant agreement.",
@@ -155,7 +202,7 @@ const newProjects: Project[] = [
     recordNotes:
       "Vistra, Amazon and X-energy announced commercial agreements on 21 December 2026 to begin a feasibility determination for new reactors at Vistra's Beaver Valley site. Vistra and X-energy would develop the plant under a joint development agreement and Amazon would fund development through an agreement with Vistra. If the project is found feasible, Amazon would sign a long-term agreement to buy the new plant's power. The 12 units and 960 MW are targets, not a committed configuration, and the release does not say whether the figure is gross or net. No operation date, licence application or final investment decision was announced. Amazon's separate 20-year power purchase agreement covers the output of the two existing large reactors at the site, not the proposed plant.",
     featured: false,
-    provenance: { sources: [ref(S.beaverVistra), ref(S.beaverWnn)], lastVerified: REVIEW_DATE, confidence: "high", origin: "atlas" },
+    provenance: { sources: [ref(S.beaverVistra), ref(S.beaverWnn)], lastVerified: "2026-12-23", confidence: "high", origin: "atlas" },
   } as Project,
 ];
 
@@ -169,7 +216,7 @@ export const newCompanies: Company[] = [
     tickers: ["NYSE: VST"],
     summary:
       "US electricity generator and owner of the Beaver Valley nuclear plant in Pennsylvania, where it is assessing a 12-unit Xe-100 plant with X-energy and Amazon.",
-    provenance: { sources: [ref(S.beaverVistra)], lastVerified: REVIEW_DATE, confidence: "medium", origin: "atlas" },
+    provenance: { sources: [ref(S.beaverVistra)], lastVerified: "2026-12-23", confidence: "medium", origin: "atlas" },
   } as Company,
 ];
 
@@ -180,10 +227,22 @@ const dev = (slug: string, projectSlug: string, date: string, eventType: string,
   date: { date, precision: "day", basis: "actual" },
   eventType,
   summary,
-  provenance: { sources: sources.map(ref), lastVerified: REVIEW_DATE, confidence: "high", origin: "atlas" },
+  provenance: { sources: sources.map(ref), lastVerified: checkedOn(sources), confidence: "high", origin: "atlas" },
 });
 
 const newDevelopments: Development[] = [
+  {
+    ...dev("jizzakh-nukem-uzatom-jv-202612", "ritm-200n-jizzakh", "2026-12", "announcement", "Nukem and UzAtom form an engineering joint venture",
+      "Uz-Nukem Engineering will act as owner's engineer for Uzbekistan's integrated nuclear power plant.", [S.nukemWnn]),
+    date: { date: "2026-12", precision: "month", basis: "actual" },
+  },
+  dev("ward-250-unrestricted-operations-20261217", "valar-ward-250", "2026-12-17", "regulatory_step", "Valar says DOE has cleared Ward 250 for unrestricted operation",
+    "The authorisation applies within the research reactor's approved safety basis and follows its power tests. Valar has not said which limits it lifts. It is not an NRC commercial operating licence.", [S.valarPower, S.rppAns]),
+  {
+    ...dev("hermes-2-turbine-reservation-202612", "kairos-hermes-2", "2026-12", "contract", "Kairos Power reserves turbine production capacity for Hermes 2",
+      "Kairos signed a slot reservation agreement with Omterra, formerly Siemens Energy, for a steam turbine and generator. A final supply agreement is still being negotiated.", [S.hermesWnn]),
+    date: { date: "2026-12", precision: "month", basis: "actual" },
+  },
   dev("beaver-valley-agreements-20261221", "beaver-valley-xe-100", "2026-12-21", "contract", "Vistra, Amazon and X-energy agree to study a 12-unit Xe-100 plant at Beaver Valley",
     "The companies announced agreements to begin a feasibility determination for 960 MW of new nuclear capacity in Shippingport, Pennsylvania. Amazon would fund development. No final investment decision or operation date was announced.", [S.beaverVistra, S.beaverWnn]),
   dev("marvel-first-criticality-20261217", "inl-marvel", "2026-12-17", "first_criticality", "MARVEL microreactor reaches zero-power criticality at Idaho National Laboratory",
@@ -214,7 +273,7 @@ const newDevelopments: Development[] = [
 
 const programme = (p: Omit<Programme, "provenance">, sources: SourceRecord[]): Programme => ({
   ...p,
-  provenance: { sources: sources.map(ref), lastVerified: REVIEW_DATE, confidence: "medium", origin: "atlas" },
+  provenance: { sources: sources.map(ref), lastVerified: checkedOn(sources), confidence: "medium", origin: "atlas" },
 });
 
 const newProgrammes: Programme[] = [
@@ -303,6 +362,32 @@ const newProgrammes: Programme[] = [
     summary:
       "Blykalla and construction company Peab signed a 10-year memorandum to develop the civil design of SEALER reactor buildings and to look into Peab becoming the building contractor. It names no site, and binding agreements are still to be negotiated.",
   }, [S.peabWnn]),
+  programme({
+    slug: "us-bwxt-lynchburg-triso-expansion-2026",
+    name: "BWXT expansion of TRISO fuel production in Lynchburg, Virginia",
+    programmeType: "fuel_supply",
+    countryCodes: ["US"],
+    participants: [{ companySlug: "bwx-technologies", role: "vendor" }],
+    designSlugs: [],
+    projectSlugs: [],
+    announced: { date: "2026-12", precision: "month", basis: "actual" },
+    status: "active",
+    summary:
+      "BWX Technologies is adding coating furnaces and other equipment in Lynchburg to nearly quadruple its capacity to make TRISO fuel, which several microreactor and SMR designs need. The company has made TRISO fuel for Project Pele and Antares.",
+  }, [S.bwxtWnn]),
+  programme({
+    slug: "us-oklo-lightbridge-fuel-mou-2026",
+    name: "Oklo and Lightbridge memorandum on fuel recycling and testing",
+    programmeType: "cooperation_mou",
+    countryCodes: ["US"],
+    participants: [{ companySlug: "oklo-inc", role: "vendor" }],
+    designSlugs: [],
+    projectSlugs: [],
+    announced: { date: "2026-12-17", precision: "day", basis: "actual" },
+    status: "active",
+    summary:
+      "The companies widened their January 2025 memorandum. They will look at using uranium from Oklo's planned recycling plant in Lightbridge fuel, testing that fuel in Oklo's Groves-1 reactor in Texas, and sharing fuel facilities in Idaho. The framework runs to the end of 2029.",
+  }, [S.okloAns]),
 ];
 
 export const reviseProgrammes = (list: Programme[]): Programme[] => [...newProgrammes, ...list];
@@ -327,7 +412,7 @@ function patch<T extends Project>(r: T, p?: Patch<T>): T {
   if (!p) return r;
   const { sources, addNotes, ...fields } = p;
   const provenance = sources
-    ? { ...r.provenance, sources: [...sources.map(ref), ...r.provenance.sources], lastVerified: REVIEW_DATE }
+    ? { ...r.provenance, sources: [...sources.map(ref), ...r.provenance.sources], lastVerified: checkedOn(sources) }
     : r.provenance;
   const notes = addNotes ? { recordNotes: `${(r as Project).recordNotes ?? r.summary} ${addNotes}` } : {};
   return { ...r, ...fields, ...notes, provenance };

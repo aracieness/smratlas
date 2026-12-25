@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/map", 0.8),
     page("/designs", 0.8),
     page("/smr-status", 0.9),
+    page("/what-is-an-smr", 0.9),
     page("/compare-smr-designs", 0.8),
     page("/companies", 0.7),
     page("/countries", 0.7),

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getDesign } from "@/lib/data";
-import { allDesignImages, KIND_LABEL } from "@/lib/images";
+import { allDesignImages, guideImages, KIND_LABEL } from "@/lib/images";
 import { DATASET_LAST_UPDATED, SOURCE_RECORDS } from "@/data";
 import { sourceClassLabel } from "@/lib/labels";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -92,13 +92,22 @@ export default function SourcesPage() {
         <div className="card mt-4 overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="border-b border-border text-muted">
-              <tr><th className="px-4 py-2 font-medium">Design</th><th className="px-4 py-2 font-medium">Image</th><th className="px-4 py-2 font-medium">Author</th><th className="px-4 py-2 font-medium">Licence</th><th className="px-4 py-2 font-medium">Retrieved</th></tr>
+              <tr><th className="px-4 py-2 font-medium">Design or page</th><th className="px-4 py-2 font-medium">Image</th><th className="px-4 py-2 font-medium">Author</th><th className="px-4 py-2 font-medium">Licence</th><th className="px-4 py-2 font-medium">Retrieved</th></tr>
             </thead>
             <tbody className="divide-y divide-border">
               {allDesignImages().map((i) => (
                 <tr key={i.design + i.file}>
                   <td className="px-4 py-2"><Link href={`/designs/${i.design}`} className="link">{getDesign(i.design)?.name ?? i.design}</Link></td>
                   <td className="px-4 py-2"><a href={i.sourceUrl} target="_blank" rel="noopener" className="link">{KIND_LABEL[i.kind]}: {i.file}</a></td>
+                  <td className="px-4 py-2">{i.author}</td>
+                  <td className="px-4 py-2">{i.licenseUrl ? <a href={i.licenseUrl} target="_blank" rel="noopener license" className="link">{i.license}</a> : i.license}</td>
+                  <td className="px-4 py-2 tabular-nums">{i.retrieved}</td>
+                </tr>
+              ))}
+              {guideImages().map((i) => (
+                <tr key={i.file}>
+                  <td className="px-4 py-2"><Link href="/what-is-an-smr" className="link">What is an SMR?</Link></td>
+                  <td className="px-4 py-2"><a href={i.sourceUrl} target="_blank" rel="noopener" className="link">{i.kind === "diagram" ? "Diagram" : "Photo"}: {i.file}</a></td>
                   <td className="px-4 py-2">{i.author}</td>
                   <td className="px-4 py-2">{i.licenseUrl ? <a href={i.licenseUrl} target="_blank" rel="noopener license" className="link">{i.license}</a> : i.license}</td>
                   <td className="px-4 py-2 tabular-nums">{i.retrieved}</td>

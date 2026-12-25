@@ -51,6 +51,7 @@ export const programmeTypeLabel = label({
   selection_or_award: "Selection or award",
   regulatory_engagement: "Regulatory engagement",
   intergovernmental_agreement: "Intergovernmental agreement",
+  fuel_supply: "Fuel supply",
 });
 
 export const PROGRAMME_TYPE_COLOR: Record<string, string> = {
@@ -64,6 +65,7 @@ export const PROGRAMME_TYPE_COLOR: Record<string, string> = {
   selection_or_award: "var(--brand-amber)",
   regulatory_engagement: "var(--stage-licensing)",
   intergovernmental_agreement: "var(--brand-coral)",
+  fuel_supply: "var(--muted)",
 };
 
 export const statusLabel = label({

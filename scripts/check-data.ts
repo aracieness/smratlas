@@ -8,7 +8,8 @@ import { companies, countries, designs, developments, policies, programmes, proj
 import { existsSync } from "node:fs";
 import imageManifest from "../src/data/design-images.json";
 import newsArchive from "../src/data/news/wnn-archive.json";
-import type { DesignImage } from "../src/lib/images";
+import type { DesignImage, GuideImage } from "../src/lib/images";
+import guideManifest from "../src/data/guide-images.json";
 import type { NewsItem } from "../src/types/smr";
 
 const errors: string[] = [];
@@ -103,6 +104,12 @@ for (const i of (imageManifest as { images: DesignImage[] }).images) {
   const at = `image ${i.design}/${i.file}`;
   if (!designSlugs.has(i.design)) err(`${at}: unknown design`);
   if (!existsSync(`public/images/designs/${i.design}/${i.file}`)) err(`${at}: file missing`);
+  if (!FREE.test(i.license)) err(`${at}: licence "${i.license}" is not an accepted free licence`);
+  if (!/^https:\/\//.test(i.sourceUrl) || !i.author) err(`${at}: missing source or author`);
+}
+for (const i of (guideManifest as { images: GuideImage[] }).images) {
+  const at = `guide image ${i.file}`;
+  if (!existsSync(`public/images/guide/${i.file}`)) err(`${at}: file missing`);
   if (!FREE.test(i.license)) err(`${at}: licence "${i.license}" is not an accepted free licence`);
   if (!/^https:\/\//.test(i.sourceUrl) || !i.author) err(`${at}: missing source or author`);
 }

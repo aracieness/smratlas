@@ -92,7 +92,7 @@ export default function Home() {
               </Link>
             </div>
             <p className="mt-5 text-sm text-muted">
-              Quick answers: <Link href="/smr-status" className="link">which SMRs are running or being built</Link> · <Link href="/compare-smr-designs" className="link">leading designs compared</Link>
+              Quick answers: <Link href="/what-is-an-smr" className="link">what an SMR is</Link> · <Link href="/smr-status" className="link">which SMRs are running or being built</Link> · <Link href="/compare-smr-designs" className="link">leading designs compared</Link>
             </p>
           </div>
 
