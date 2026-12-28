@@ -95,7 +95,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-xs text-muted">
             <Link href="/projects" className="hover:text-link">Projects</Link>
             <ChevronRight className="size-3" aria-hidden />
-            <Link href={`/projects?country=${p.countryCode}`} className="hover:text-link">{country?.name}</Link>
+            <Link href={country ? `/countries/${country.slug}` : "/countries"} className="hover:text-link">{country?.name ?? "Countries"}</Link>
             <ChevronRight className="size-3" aria-hidden />
             <span className="text-foreground">{p.shortName}</span>
           </nav>

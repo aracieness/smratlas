@@ -83,7 +83,7 @@ export default async function CountryPage({ params }: PageProps<"/countries/[slu
           <section aria-labelledby="pr-h">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <h2 id="pr-h" className="text-lg font-semibold">Projects</h2>
-              <Link href={`/projects?country=${country.code}`} className="link text-sm">Filter in database</Link>
+              {s.projects.length > 0 && <Link href={`/projects?country=${country.code}`} className="link text-sm">Filter in database</Link>}
             </div>
             <div className="mt-3 mb-4 max-w-md">
               <StageBar byGroup={s.byGroup} total={s.projects.length} />
