@@ -8,7 +8,7 @@
 import type { Company, Design, Development, Programme, Project, SourceRecord, SourceRef } from "@/types/smr";
 
 /** Date of this review; also the site's "Last updated" date. */
-export const REVIEW_DATE = "2026-12-25";
+export const REVIEW_DATE = "2026-12-30";
 
 const src = (id: string, title: string, url: string, publisher: string, date: string, sourceClass: string, accessed = "2026-12-23"): SourceRecord => ({
   id: `src-atlas-${id}`,
@@ -46,6 +46,12 @@ const S = {
   nukemWnn: src("wnn-nukem-uzatom-20261222", "Nukem and UzAtom form joint venture", "https://www.world-nuclear-news.org/articles/nukem-and-uzatom-form-joint-venture", "World Nuclear News", "2026-12-22", "reputable_press", "2026-12-25"),
   bwxtWnn: src("wnn-bwxt-triso-20261223", "BWXT to 'nearly quadruple' TRISO capacity at Virginia plant", "https://www.world-nuclear-news.org/articles/bwxt-to-quadruple-triso-capacity-at-virginia-plant", "World Nuclear News", "2026-12-23", "reputable_press", "2026-12-25"),
   okloAns: src("ans-oklo-lightbridge-20261221", "Oklo and Lightbridge expand MOU to cover fuel recycling, testing", "https://www.ans.org/news/2026-12-21/article-8680/oklo-and-lightbridge-expand-mou-to-cover-fuel-recycling-testing/", "American Nuclear Society", "2026-12-21", "reputable_press", "2026-12-25"),
+  // Opened 30 December 2026.
+  halmaheraWnn: src("wnn-indonesia-fpu-assessment-20261230", "Indonesia gives positive preliminary assessment of floating power plant design", "https://www.world-nuclear-news.org/articles/indonesia-positive-preliminary-assessment-of-floating-power-plant-design", "World Nuclear News", "2026-12-30", "reputable_press", "2026-12-30"),
+  xuweiWnn: src("wnn-xuwei-phase-1-20261230", "Construction of innovative Chinese nuclear project fully under way", "https://www.world-nuclear-news.org/articles/construction-of-innovative-chinese-nuclear-project-fully-under-way", "World Nuclear News", "2026-12-30", "reputable_press", "2026-12-30"),
+  kronosNano: src("nano-kronos-schedule-20261223", "U.S. Nuclear Regulatory Commission Accelerates Safety Review Schedule for University of Illinois Urbana-Champaign's Construction Permit Application for NANO Nuclear's KRONOS MMR", "https://www.stocktitan.net/news/NNE/u-s-nuclear-regulatory-commission-accelerates-safety-review-schedule-931a5jg6acy2.html", "NANO Nuclear Energy / StockTitan", "2026-12-23", "company_primary", "2026-12-30"),
+  precursorNei: src("nei-newcleo-precursor-20261221", "Newcleo launches lead-cooled reactor prototype", "https://www.neimagazine.com/news/newcleo-launches-lead-cooled-reactor-prototype/", "Nuclear Engineering International", "2026-12-21", "reputable_press", "2026-12-30"),
+  exodysNei: src("nei-newcleo-exodys-20261224", "Newcleo explores recycled fuel", "https://www.neimagazine.com/news/newcleo-explores-recycled-fuel/", "Nuclear Engineering International", "2026-12-24", "reputable_press", "2026-12-30"),
 };
 export const revisionSources: SourceRecord[] = Object.values(S);
 
@@ -57,6 +63,25 @@ const checkedOn = (sources: SourceRecord[]) => sources.map((s) => s.accessed ?? 
 type Patch<T> = Partial<Omit<T, "slug" | "provenance">> & { sources?: SourceRecord[]; /** Added to the end of the existing notes. */ addNotes?: string };
 
 const projectPatches: Record<string, Patch<Project>> = {
+  "rosatom-north-halmahera-floating": {
+    summary:
+      "Rosatom plans two FPU-100 floating power units, 200 MW combined, to supply northern Halmahera in Indonesia under an October 2026 agreement with PT Pembangkit Listrik Nuklir. Indonesia's regulator BAPETEN has given a positive preliminary opinion on the design; no licence has been issued.",
+    addNotes:
+      "World Nuclear News reported on 30 December 2026 that Indonesia's regulator BAPETEN completed a preliminary consultative review of the RITM reactor technology and the FPU-100 design. BAPETEN found the design generally compatible with its reactor design safety rules, and said the review is neither an approval nor a guarantee of a licence. Further consultations, including site-specific information for Halmahera, are planned.",
+    sources: [S.halmaheraWnn],
+  },
+  "university-of-illinois-kronos": {
+    summary:
+      "One research reactor proposed for the University of Illinois campus in Champaign, using NANO Nuclear KRONOS MMR technology. NANO says the NRC finished its draft safety evaluation in December 2026 and now targets the final one for May 2027. No construction permit has been issued.",
+    recordNotes:
+      "One research reactor proposed for the University of Illinois campus in Champaign, using NANO Nuclear KRONOS MMR technology. The NRC application page, last reviewed 14 September 2026, states a power level of 45 MWth, TRISO fuel in a ceramic matrix, and inert helium as the primary coolant, with a molten-salt thermal energy storage system. The university filed the construction permit application by letter dated 27 March 2026 (tendered 31 March); the NRC docketed it on 18 May 2026 as Docket No. 50-618 and issued a review schedule on 16 June 2026. The university says it is applying for a licence to construct and operate the reactor, so it is recorded as the intended operator; NANO's December 2025 release says the university would assume ownership only after construction, licensing and operation, and that ownership timing stays a company statement. NANO's release of 23 December 2026 reports an NRC status letter: the draft safety evaluation was completed in December 2026 instead of February 2027, the final safety evaluation target moved from September to May 2027, the draft environmental document moved from February to March 2027, and the final environmental review stays at May 2027. The NRC page could not be opened to confirm these dates. They are targets, not decisions. No MWe is stated, and no construction permit has been issued.",
+    sources: [S.kronosNano],
+  },
+  "xuwei-htgr-unit3": {
+    addNotes:
+      "World Nuclear News reported on 30 December 2026 that first concrete was poured for Unit 2, a large Hualong One, on 27 December, so all three Phase I units are now under construction.",
+    sources: [S.xuweiWnn],
+  },
   "inl-marvel": {
     stage: "commissioning",
     summary:
@@ -157,6 +182,9 @@ const projectPatches: Record<string, Patch<Project>> = {
     shortName: "newcleo LFR-AS-30 near Nogent-sur-Seine",
     region: "Aube",
     site: "Pont-sur-Seine / Marnay-sur-Seine",
+    addNotes:
+      "Nuclear Engineering International reported on 21 December 2026 that newcleo targets first criticality in 2032, later than its earlier 2030 target, and does not expect to file its construction permit application before the end of 2027. The magazine considers the 2032 date unlikely to be met.",
+    sources: [S.precursorNei, S.exodysNei],
   },
   // Summaries that were cut off mid-sentence.
   "moltex-ssrw-lepreau": {
@@ -231,6 +259,28 @@ const dev = (slug: string, projectSlug: string, date: string, eventType: string,
 });
 
 const newDevelopments: Development[] = [
+  dev("halmahera-bapeten-preliminary-review-20261230", "rosatom-north-halmahera-floating", "2026-12-30", "regulatory_step", "Indonesia's regulator gives a positive preliminary opinion on Rosatom's floating plant design",
+    "BAPETEN found the FPU-100 design generally compatible with its safety rules. It said the review is neither an approval nor a guarantee of a licence. The date is that of the report.", [S.halmaheraWnn]),
+  {
+    ...dev("uiuc-kronos-draft-se-202612", "university-of-illinois-kronos", "2026-12", "regulatory_step", "NANO Nuclear says the NRC has completed its draft KRONOS safety evaluation",
+      "The company says the draft was finished about two months early. It is not a final safety finding or a construction permit decision.", [S.kronosNano]),
+    date: { date: "2026-12", precision: "month", basis: "actual" },
+  },
+  {
+    ...dev("uiuc-kronos-draft-env-target-202703", "university-of-illinois-kronos", "2027-03", "regulatory_step", "NRC target for a draft KRONOS environmental document",
+      "Schedule target reported by NANO Nuclear, one month later than before. Not a completed decision.", [S.kronosNano]),
+    date: { date: "2027-03", precision: "month", basis: "target" },
+  },
+  {
+    ...dev("uiuc-kronos-final-se-target-202705", "university-of-illinois-kronos", "2027-05", "regulatory_step", "NRC target for a final KRONOS safety evaluation",
+      "Schedule target reported by NANO Nuclear, four months earlier than before. Not a completed decision.", [S.kronosNano]),
+    date: { date: "2027-05", precision: "month", basis: "target" },
+  },
+  {
+    ...dev("newcleo-lfr-as-30-criticality-target-2032", "newcleo-veron-lfr-as-30", "2032", "first_criticality", "newcleo target: LFR-AS-30 first criticality in 2032",
+      "The earlier target was 2030. Nuclear Engineering International considers 2032 unlikely to be met. A target, not an achieved milestone.", [S.precursorNei, S.exodysNei]),
+    date: { date: "2032", precision: "year", basis: "target" },
+  },
   {
     ...dev("jizzakh-nukem-uzatom-jv-202612", "ritm-200n-jizzakh", "2026-12", "announcement", "Nukem and UzAtom form an engineering joint venture",
       "Uz-Nukem Engineering will act as owner's engineer for Uzbekistan's integrated nuclear power plant.", [S.nukemWnn]),
@@ -277,6 +327,33 @@ const programme = (p: Omit<Programme, "provenance">, sources: SourceRecord[]): P
 });
 
 const newProgrammes: Programme[] = [
+  programme({
+    slug: "it-newcleo-precursor-brasimone-2026",
+    name: "newcleo PRECURSOR non-nuclear test facility at ENEA Brasimone",
+    programmeType: "research_programme",
+    countryCodes: ["IT"],
+    participants: [{ companySlug: "newcleo", role: "vendor" }],
+    designSlugs: ["lfr-as-30", "lfr-as-200"],
+    projectSlugs: [],
+    announced: { date: "2026-12", precision: "month", basis: "actual" },
+    status: "active",
+    scale: "10 MW thermal, electrically heated",
+    summary:
+      "newcleo has launched PRECURSOR, a full-scale test facility for its lead-cooled reactors at ENEA's Brasimone centre in Italy. It uses electric heaters instead of nuclear fuel and holds about 100 tonnes of molten lead. First test campaigns are expected in early 2027 and full power in autumn 2027.",
+  }, [S.precursorNei]),
+  programme({
+    slug: "us-newcleo-exodys-recycled-fuel-2026",
+    name: "newcleo and Exodys evaluation of recycled fuel material",
+    programmeType: "fuel_supply",
+    countryCodes: ["US"],
+    participants: [{ companySlug: "newcleo", role: "vendor" }],
+    designSlugs: [],
+    projectSlugs: [],
+    announced: { date: "2026-12", precision: "month", basis: "actual" },
+    status: "active",
+    summary:
+      "newcleo and Exodys will test whether recycled uranium and transuranic material from Exodys's process suits newcleo's planned US mixed-oxide fuel plant, and make a first commercial assessment. No binding supply commitment, volume or price was disclosed.",
+  }, [S.exodysNei]),
   programme({
     slug: "us-tract-x-energy-xe-100-western-us",
     name: "Tract and X-energy agreements to explore Xe-100 plants in the western United States",
@@ -394,6 +471,10 @@ export const reviseProgrammes = (list: Programme[]): Programme[] => [...newProgr
 
 /** Targets that have been met, missed or replaced, and no longer describe the future. */
 const SUPERSEDED = new Set([
+  "uiuc-kronos-draft-se-target", // completed December 2026
+  "uiuc-kronos-final-se-target", // moved from September to May 2027
+  "uiuc-kronos-draft-ea-target", // moved from February to March 2027
+  "xuwei-htgr-unit3-first-concrete-2026", // achieved 6 November 2026
   "marvel-assembly-target-2026", // reactor assembled and critical
   "marvel-criticality-target-2027", // achieved 17 December 2026
   "marvel-full-power-target-2028", // now late 2027
