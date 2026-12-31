@@ -100,7 +100,7 @@ export default function SmrStatusPage() {
         </Block>
         <p className="text-sm">
           <Link href="/projects" className="link">See all {stats.projects} projects</Link>, <Link href="/map" className="link">open the map</Link> or{" "}
-          <Link href="/compare-smr-designs" className="link">compare the leading designs</Link>.
+          <Link href="/compare-smr-designs" className="link">compare the leading designs</Link>. New: <Link href="/smrs-in-2026" className="link">SMRs in 2026, the year in review</Link>.
         </p>
       </div>
     </div>

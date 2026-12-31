@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/designs", 0.8),
     page("/smr-status", 0.9),
     page("/what-is-an-smr", 0.9),
+    page("/smrs-in-2026", 0.9, "monthly", new Date("2026-12-31")),
     page("/compare-smr-designs", 0.8),
     page("/companies", 0.7),
     page("/countries", 0.7),
