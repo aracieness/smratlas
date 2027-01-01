@@ -2,6 +2,7 @@ export const dynamic = "force-static";
 
 import type { MetadataRoute } from "next";
 import { DATASET_LAST_UPDATED } from "@/data";
+import { COMPARISONS } from "@/data/comparisons";
 import { getCompanies, getCountries, getDesigns, getPolicies, getProgrammes, getProjects } from "@/lib/data";
 
 const BASE = "https://smratlas.com";
@@ -23,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/what-is-an-smr", 0.9),
     page("/smrs-in-2026", 0.9, "monthly", new Date("2026-12-31")),
     page("/compare-smr-designs", 0.8),
+    ...COMPARISONS.map((c) => page(`/compare-smr-designs/${c.slug}`, 0.8)),
     page("/companies", 0.7),
     page("/countries", 0.7),
     page("/policy", 0.6, "monthly"),

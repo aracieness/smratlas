@@ -7,6 +7,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, ExternalLink, FileCheck2, Ruler } from "lucide-react";
 import { FAMILIES } from "@/data";
+import { comparisonsFor } from "@/data/comparisons";
 import { getCompany, getCountryByCode, getDesign, getDesigns, getProgrammesFor, getProjectsByDesign, getRegulatoryActionsFor, getUpdatesFor } from "@/lib/data";
 import { Attribution, ProgrammeList, RecordDetails, RegulatoryList, SourceList } from "@/components/ui/records";
 import { COOLANT_LABEL } from "@/lib/rows-core";
@@ -266,6 +267,18 @@ export default async function DesignPage({ params }: PageProps<"/designs/[slug]"
             </section>
           )}
 
+          {comparisonsFor(d.slug).length > 0 && (
+            <section aria-labelledby="versus-h">
+              <h2 id="versus-h" className="text-xl font-semibold tracking-tight">Compare with other designs</h2>
+              <ul className="mt-3 flex flex-wrap gap-2 text-sm">
+                {comparisonsFor(d.slug).map((c) => (
+                  <li key={c.slug}>
+                    <Link href={`/compare-smr-designs/${c.slug}`} className="card block px-3 py-2 hover:border-brand-teal">{c.names[0]} vs {c.names[1]}</Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <RelatedNews by="designs" value={d.slug} />
 
           <RecordDetails text={d.recordNotes} provenance={d.provenance} />

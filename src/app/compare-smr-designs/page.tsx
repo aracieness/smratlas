@@ -4,6 +4,8 @@ import { DATASET_LAST_UPDATED, FAMILIES, STAGES } from "@/data";
 import { COOLANT_LABEL } from "@/lib/rows-core";
 import type { Design } from "@/types/smr";
 import { getCompany, getDesign, getDesigns, getProjectsByDesign } from "@/lib/data";
+import { COMPARISONS } from "@/data/comparisons";
+import { activeProjects, RANK } from "@/lib/lead-project";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { StageBadge } from "@/components/ui/StageBadge";
@@ -20,11 +22,7 @@ const CORE = ["bwrx-300", "xe-100", "natrium", "rolls-royce-smr", "nuscale-us460
 const SIZE = 14;
 
 /** The furthest-along active project that uses the design. */
-const RANK = ["operating", "commissioning", "construction", "licensing", "siting", "announced"];
-const lead = (d: Design) =>
-  getProjectsByDesign(d.slug)
-    .filter((p) => STAGES[p.stage].kpiGroup !== "inactive")
-    .sort((a, b) => RANK.indexOf(STAGES[a.stage].kpiGroup) - RANK.indexOf(STAGES[b.stage].kpiGroup))[0];
+const lead = (d: Design) => activeProjects(d.slug)[0];
 
 export default function CompareDesignsPage() {
   const core = CORE.flatMap((s) => getDesign(s) ?? []);
@@ -86,6 +84,17 @@ export default function CompareDesignsPage() {
           </tbody>
         </table>
       </div>
+
+      <section aria-labelledby="pairs-h" className="mt-12">
+        <h2 id="pairs-h" className="text-xl font-semibold tracking-tight">Two designs head to head</h2>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {COMPARISONS.map((c) => (
+            <li key={c.slug}>
+              <Link href={`/compare-smr-designs/${c.slug}`} className="card block px-4 py-3 text-sm font-medium hover:border-brand-teal">{c.names[0]} vs {c.names[1]}</Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section aria-labelledby="notes-h" className="mt-12">
         <h2 id="notes-h" className="text-xl font-semibold tracking-tight">What sets the best-known designs apart</h2>
